@@ -13,22 +13,35 @@ interface Note {
   content: string
 }
 
+const limit = 10;
+const perPage = 10;
+
+
 function App() {
   const [notes, setNotes] = React.useState<Note[]>([])
+  const [size, setSize] = React.useState(0)
   const [currentPage, setCurrentPage] = React.useState(1)
-  const [hasMore, setHasMore] = React.useState(true)
+  const [lastPage, setLastPage] = React.useState(0)
+  const [pageNumberButtons, setPageNumberButtons] = React.useState<number[]>([])
   
-  const fetchNotes = (page: number) => {
+
+  const fetchNotes = (page: number, limit: number, perPage: number) => {
     axios.get<Note[]>('http://localhost:3001/notes', {
       params: {
         _page: page,
-        _limit: 10
+        _per_page: perPage,
+        _limit: limit
       }
     })
     .then(response => {
       setNotes(response.data)
-      // If we got fewer than 10 notes, we're probably at the last page
-      setHasMore(response.data.length === 10)
+      const totalNotes = parseInt(response.headers['x-total-count'] || '0')
+      setSize(totalNotes)
+      const totalcountRemainder = totalNotes % limit;
+      const pageCount = totalcountRemainder == 0 ? totalNotes/limit : (totalNotes - (totalcountRemainder))/limit + 1;
+      setLastPage(pageCount)
+      generatePageNumbers(page, pageCount)
+
     })
     .catch(error => {
       console.error('Error fetching notes:', error)
@@ -36,7 +49,7 @@ function App() {
   }
 
   React.useEffect(() => {
-    fetchNotes(currentPage)
+    fetchNotes(currentPage, limit, perPage)
   }, [currentPage])
 
   const handlePrevPage = () => {
@@ -46,37 +59,99 @@ function App() {
   }
 
   const handleNextPage = () => {
-    if (hasMore) {
+    if (currentPage < lastPage) {
       setCurrentPage(currentPage + 1)
     }
   }
 
+  const handleFirstPage = () => {
+    if (currentPage > 1) {
+      setCurrentPage(1)
+    }
+  }
+  const handleLastPage = () => {
+    if (currentPage < lastPage) {
+      setCurrentPage(lastPage)
+    }
+  }
+
+
+  const generatePageNumbers = (currentPage: number, totalPages: number) => {
+    totalPages <= 5 ? setPageNumberButtons(Array.from({ length: totalPages }, (_, i) => i + 1)) :
+    currentPage < 4 ? setPageNumberButtons([1, 2, 3, 4, 5]) :
+    currentPage > totalPages - 3 ? setPageNumberButtons([
+      totalPages - 4,
+      totalPages - 3,
+      totalPages - 2,
+      totalPages - 1,
+      totalPages
+    ]) :
+    setPageNumberButtons([
+      currentPage - 2,
+      currentPage - 1,
+      currentPage,
+      currentPage + 1,
+      currentPage + 2
+    ]);
+  }
+
+  const handleClickPage = (toPage: number) => {
+    setCurrentPage(toPage)
+  }
+
   return (
     <div>
-      <h1>All Notes</h1>
+      <h2>All Notes</h2>
       {
         <>
           {notes.map(note => (
-            <div className="note" key={note.id}>
-              <h2>{note.title}</h2>
+            <div className="note" id={note.id + ""}>
+              <h3>{note.title}</h3>
               <small>By {note.author.name}</small><br/>
               <p>{note.content}</p>
             </div>
           ))}
+
+          <div>
+            <span> Total notes: {size}</span>
+          </div>
           
           <div className="pagination-controls">
+            <button 
+              onClick={handleFirstPage} 
+              disabled={currentPage === 1}
+            >
+              First Page
+            </button>
             <button 
               onClick={handlePrevPage} 
               disabled={currentPage === 1}
             >
               Previous Page
             </button>
-            <span> Page {currentPage} </span>
+            {pageNumberButtons.map(pageNum => (
+              <button
+                key={pageNum}
+                onClick={() => handleClickPage(pageNum)}
+                style={{
+                  fontWeight: pageNum === currentPage ? "bold" : "normal",
+                  backgroundColor: pageNum === currentPage ? "#ddd" : ""
+                }}
+              >
+                {pageNum}
+              </button>
+            ))}
             <button 
               onClick={handleNextPage}
-              disabled={!hasMore}
+              disabled={currentPage === lastPage}
             >
               Next Page
+            </button>
+            <button 
+              onClick={handleLastPage} 
+              disabled={currentPage === lastPage}
+            >
+              Last Page
             </button>
           </div>
         </>
