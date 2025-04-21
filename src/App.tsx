@@ -26,7 +26,7 @@ function App() {
   
 
   const fetchNotes = (page: number, limit: number, perPage: number) => {
-    axios.get<Note[]>('http://localhost:3000/notes', {
+    axios.get<Note[]>('http://localhost:3001/notes', {
       params: {
         _page: page,
         _per_page: perPage,
@@ -117,20 +117,20 @@ function App() {
           </div>
           
           <div className="pagination-controls">
-            <button 
+            <button name = "first"
               onClick={handleFirstPage} 
               disabled={currentPage === 1}
             >
               First Page
             </button>
-            <button 
+            <button name = "previous"
               onClick={handlePrevPage} 
               disabled={currentPage === 1}
             >
               Previous Page
             </button>
             {pageNumberButtons.map(pageNum => (
-              <button
+              <button name = {"page-" + pageNum}
                 key={pageNum}
                 onClick={() => handleClickPage(pageNum)}
                 style={{
@@ -141,13 +141,13 @@ function App() {
                 {pageNum}
               </button>
             ))}
-            <button 
+            <button name = "next" 
               onClick={handleNextPage}
               disabled={currentPage === lastPage}
             >
               Next Page
             </button>
-            <button 
+            <button name = "last"
               onClick={handleLastPage} 
               disabled={currentPage === lastPage}
             >
