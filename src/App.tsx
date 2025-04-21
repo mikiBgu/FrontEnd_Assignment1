@@ -26,7 +26,7 @@ function App() {
   
 
   const fetchNotes = (page: number, limit: number, perPage: number) => {
-    axios.get<Note[]>('http://localhost:3001/notes', {
+    axios.get<Note[]>('http://localhost:3000/notes', {
       params: {
         _page: page,
         _per_page: perPage,
