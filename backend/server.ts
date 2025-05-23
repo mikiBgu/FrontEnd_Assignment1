@@ -1,11 +1,11 @@
-import dotenv from 'dotenv';
 import app from './expressApp';
+import { connectDB } from './config/database';
+import { config } from './config/config';
 
-dotenv.config();
-
-const port = process.env.PORT || 3001;
+// Connect to MongoDB
+connectDB();
 
 // Start the server
-app.listen(port, () => {
-  console.log(`Server is running on port ${port}`);
+app.listen(config.port, () => {
+  console.log(`Server is running in ${config.nodeEnv} mode on port ${config.port}`);
 });

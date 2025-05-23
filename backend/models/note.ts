@@ -24,7 +24,7 @@ mongoose.connect(url, {
     console.log('error connecting to MongoDB:', error.message);
   });
 
-interface INote extends Document {
+export interface INote extends Document {
   title: string;
   author: {
     name: string;

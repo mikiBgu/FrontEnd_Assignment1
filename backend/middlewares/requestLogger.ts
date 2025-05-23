@@ -1,24 +1,17 @@
 import { Request, Response, NextFunction } from 'express';
-import fs from 'fs';
-import path from 'path';
+import logger from '../utils/logger';
 
-const logFile = path.join(__dirname, '../logs/log.txt');
+export const requestLogger = (req: Request, res: Response, next: NextFunction) => {
+  const start = Date.now();
 
-// Ensure logs directory exists
-const logsDir = path.join(__dirname, '../logs');
-if (!fs.existsSync(logsDir)) {
-  fs.mkdirSync(logsDir);
-}
+  // Log the request
+  logger.info(`${req.method} ${req.url} - Started`);
 
-export const requestLogger = (req: Request, res: Response, next: NextFunction): void => {
-  const timestamp = new Date().toISOString();
-  const logEntry = `[${timestamp}] ${req.method} ${req.url} - IP: ${req.ip}\n`;
-  
-  fs.appendFile(logFile, logEntry, (err) => {
-    if (err) {
-      console.error('Error writing to log file:', err);
-    }
+  // Log response when it's finished
+  res.on('finish', () => {
+    const duration = Date.now() - start;
+    logger.info(`${req.method} ${req.url} - ${res.statusCode} - ${duration}ms`);
   });
-  
+
   next();
 }; 
