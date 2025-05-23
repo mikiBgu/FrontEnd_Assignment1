@@ -7,9 +7,9 @@ interface Author {
 }
 
 interface Note {
-  id: number
+  id: string
   title: string
-  author: Author
+  author: Author | null
   content: string
 }
 
@@ -26,10 +26,9 @@ function App() {
 
 
   const fetchNotes = (page: number, limit: number, perPage: number) => {
-    axios.get<Note[]>('http://localhost:3001/notes', {
+    axios.get<Note[]>('http://localhost:3001/api/notes', {
       params: {
         _page: page,
-        _per_page: perPage,
         _limit: limit
       }
     })
@@ -108,9 +107,9 @@ function App() {
       {
         <>
           {notes.map(note => (
-            <div className="note" id={note.id + ""}>
+            <div className="note" key={note.id}>
               <h3>{note.title}</h3>
-              <small>By {note.author.name}</small><br />
+              {note.author && <small>By {note.author.name}</small>}<br />
               <p>{note.content}</p>
             </div>
           ))}
