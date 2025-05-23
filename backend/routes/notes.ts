@@ -8,16 +8,25 @@ router.get('/', async (req: Request, res: Response): Promise<void> => {
   try {
     const page = parseInt(req.query._page as string) || 1;
     const limit = parseInt(req.query._limit as string) || 10;
+    const perPage = parseInt(req.query._perPage as string) || 10;
     const skip = (page - 1) * limit;
 
-    const [notes, total] = await Promise.all([
-      Note.find({}).skip(skip).limit(limit),
-      Note.countDocuments({})
-    ]);
+    // Get total count first
+    const total = await Note.countDocuments({});
+    
+    // Then get paginated notes
+    const notes = await Note.find({})
+      .skip(skip)
+      .limit(limit)
+      .sort({ _id: -1 }); // Sort by newest first
 
+    // Set headers for pagination
     res.setHeader('x-total-count', total.toString());
+    res.setHeader('Access-Control-Expose-Headers', 'x-total-count');
+    
     res.json(notes);
   } catch (error) {
+    console.error('Error in GET /notes:', error);
     res.status(500).json({ error: 'Error fetching notes' });
   }
 });

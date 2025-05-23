@@ -1,5 +1,6 @@
 import React from 'react'
 import axios from 'axios'
+import './style.css'
 
 interface Author {
   name: string
@@ -29,15 +30,16 @@ function App() {
     axios.get<Note[]>('http://localhost:3001/api/notes', {
       params: {
         _page: page,
+        _perPage: perPage,
         _limit: limit
       }
     })
       .then(response => {
         setNotes(response.data)
-        const totalNotes = parseInt(response.headers['x-total-count'] || '0')
+        const totalNotes = parseInt(response.headers['x-total-count'] || '0', 10)
         setSize(totalNotes)
         const totalcountRemainder = totalNotes % limit;
-        const pageCount = totalcountRemainder === 0 ? totalNotes / limit : (totalNotes - (totalcountRemainder)) / limit + 1;
+        const pageCount = totalcountRemainder === 0 ? totalNotes / limit : Math.ceil(totalNotes / limit);
         setLastPage(pageCount)
         generatePageNumbers(page, pageCount)
       })
