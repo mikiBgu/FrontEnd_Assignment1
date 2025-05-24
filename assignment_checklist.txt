@@ -58,7 +58,6 @@ Assignment Completion Checklist
      - Frontend Playwright tests
 
 5. Documentation:
-   - [ ] If you used AI assistance, prepare the shared conversation link or PDF
    - [ ] Complete the theoretical questions form
 
 6. JSON Server Compatibility:
@@ -68,6 +67,5 @@ Assignment Completion Checklist
      npx json-server --port 3001 --watch ./data/notes.json
      ```
    - [ ] Verify all CRUD operations work with JSON server
-   - [ ] Ensure frontend can switch between MongoDB and JSON server without code changes
 
 Note: Check each item as you complete it. This will help ensure nothing is missed before submission. 

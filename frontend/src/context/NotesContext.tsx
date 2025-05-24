@@ -1,6 +1,7 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import axios from 'axios';
 import { useNotification } from './NotificationContext';
+import { initializeApiConfig, getApiEndpoint } from '../config';
 
 interface Author {
   name: string;
@@ -73,7 +74,7 @@ export const NotesProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const fetchNotes = async (page: number, limit: number, perPage: number) => {
     try {
       setIsLoading(true);
-      const response = await axios.get<Note[]>('http://localhost:3001/api/notes', {
+      const response = await axios.get<Note[]>(getApiEndpoint('notes'), {
         params: {
           _page: page,
           _limit: limit,
@@ -99,7 +100,7 @@ export const NotesProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const createNote = async (note: Omit<Note, 'id'>) => {
     try {
       setIsLoading(true);
-      await axios.post<Note>('http://localhost:3001/api/notes', note);
+      await axios.post<Note>(getApiEndpoint('notes'), note);
       showNotification('Note created successfully', 'success');
       await fetchNotes(currentPage, limit, perPage);
     } catch (error) {
@@ -114,7 +115,7 @@ export const NotesProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const updateNote = async (id: string, note: Partial<Note>) => {
     try {
       setIsLoading(true);
-      await axios.put<Note>(`http://localhost:3001/api/notes/${id}`, note);
+      await axios.put<Note>(getApiEndpoint(`notes/${id}`), note);
       showNotification('Note updated successfully', 'success');
       await fetchNotes(currentPage, limit, perPage);
     } catch (error) {
@@ -129,10 +130,10 @@ export const NotesProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const deleteNote = async (id: string) => {
     try {
       setIsLoading(true);
-      await axios.delete(`http://localhost:3001/api/notes/${id}`);
+      await axios.delete(getApiEndpoint(`notes/${id}`));
       showNotification('Note deleted successfully', 'success');
       // Fetch notes for the current page
-      const response = await axios.get<Note[]>('http://localhost:3001/api/notes', {
+      const response = await axios.get<Note[]>(getApiEndpoint('notes'), {
         params: {
           _page: currentPage,
           _limit: limit,
@@ -161,7 +162,9 @@ export const NotesProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   };
 
   useEffect(() => {
-    fetchNotes(currentPage, limit, perPage);
+    initializeApiConfig().then(() => {
+      fetchNotes(currentPage, limit, perPage);
+    });
   }, [currentPage]);
 
   const getPrevPage = (currentPage: number) =>
