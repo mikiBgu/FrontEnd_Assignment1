@@ -23,8 +23,11 @@ export const NotesList: React.FC = () => {
 
   return (
     <>
-      <div className="notes-actions">
-        <button onClick={() => setIsCreating(true)}>Create New Note</button>
+      <div className="notes-header">
+        <h1>All Notes</h1>
+        <div className="notes-actions">
+          <button onClick={() => setIsCreating(true)}>Create New Note</button>
+        </div>
       </div>
 
       {notes.map(note => (
@@ -41,7 +44,7 @@ export const NotesList: React.FC = () => {
         </div>
       ))}
 
-      <div>
+      <div className="notes-count">
         <span>Total notes: {size}</span>
       </div>
 

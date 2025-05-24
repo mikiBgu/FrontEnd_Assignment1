@@ -60,5 +60,6 @@ export const Pagination: React.FC = () => {
         Last Page
       </button>
     </div>
+    
   );
 }; 

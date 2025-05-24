@@ -1,75 +1,13 @@
-import { Router, Request, Response } from 'express';
-import { NoteService } from '../services/noteService';
+import { Router } from 'express';
+import { noteController } from '../controllers/noteController';
 
 const router = Router();
-const noteService = new NoteService();
 
 // API Routes
-router.get('/', async (req: Request, res: Response): Promise<void> => {
-  try {
-    const page = parseInt(req.query._page as string) || 1;
-    const limit = parseInt(req.query._limit as string) || 10;
-    const perPage = parseInt(req.query._perPage as string) || 10;
-
-    const { data: notes, total } = await noteService.getAllNotes({ page, limit, perPage });
-
-    // Set headers for pagination
-    res.setHeader('x-total-count', total?.toString() || '0');
-    res.setHeader('Access-Control-Expose-Headers', 'x-total-count');
-    
-    res.json(notes);
-  } catch (error) {
-    console.error('Error in GET /notes:', error);
-    res.status(500).json({ error: 'Error fetching notes' });
-  }
-});
-
-router.post('/', async (req: Request, res: Response): Promise<void> => {
-  try {
-    const savedNote = await noteService.createNote(req.body);
-    res.status(201).json(savedNote);
-  } catch (error) {
-    res.status(400).json({ error: 'Error creating note' });
-  }
-});
-
-router.get('/:id', async (req: Request<{ id: string }>, res: Response): Promise<void> => {
-  try {
-    const note = await noteService.getNoteById(req.params.id);
-    if (!note) {
-      res.status(404).json({ error: 'Note not found' });
-      return;
-    }
-    res.json(note);
-  } catch (error) {
-    res.status(500).json({ error: 'Error fetching note' });
-  }
-});
-
-router.put('/:id', async (req: Request<{ id: string }>, res: Response): Promise<void> => {
-  try {
-    const note = await noteService.updateNote(req.params.id, req.body);
-    if (!note) {
-      res.status(404).json({ error: 'Note not found' });
-      return;
-    }
-    res.json(note);
-  } catch (error) {
-    res.status(400).json({ error: 'Error updating note' });
-  }
-});
-
-router.delete('/:id', async (req: Request<{ id: string }>, res: Response): Promise<void> => {
-  try {
-    const note = await noteService.deleteNote(req.params.id);
-    if (!note) {
-      res.status(404).json({ error: 'Note not found' });
-      return;
-    }
-    res.status(204).send();
-  } catch (error) {
-    res.status(500).json({ error: 'Error deleting note' });
-  }
-});
+router.get('/', noteController.getAllNotes);
+router.post('/', noteController.createNote);
+router.get('/:id', noteController.getNoteById);
+router.put('/:id', noteController.updateNote);
+router.delete('/:id', noteController.deleteNote);
 
 export default router; 

@@ -7,8 +7,7 @@ import './style.css';
 function App() {
   return (
     <NotesProvider>
-      <div>
-        <h2>All Notes</h2>
+      <div className="notes-container">
         <NotesList />
         <Pagination />
       </div>
