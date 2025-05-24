@@ -10,7 +10,7 @@ export const NotesList: React.FC = () => {
   const [noteToDelete, setNoteToDelete] = useState<typeof notes[0] | null>(null);
 
   if (isLoading) {
-    return <div>Loading...</div>;
+    return <div data-testid="loading">Loading...</div>;
   }
 
   const handleDelete = async (id: string) => {
@@ -27,17 +27,32 @@ export const NotesList: React.FC = () => {
       <div className="notes-header">
         <h1>All Notes</h1>
         <div className="notes-actions">
-          <button name="add_new_note" onClick={() => setIsCreating(true)}>Create New Note</button>
+          <button 
+            data-testid="add_new_note" 
+            onClick={() => setIsCreating(true)}
+          >
+            Create New Note
+          </button>
         </div>
       </div>
 
       {notes.map(note => (
-        <div className="note" key={note.id}>
+        <div className="note" key={note.id} data-testid={`note-${note.id}`}>
           <div className="note-header">
             <h3>{note.title}</h3>
             <div className="note-actions">
-              <button data-testid={`edit-${note.id}`} onClick={() => setEditingNote(note)}>Edit</button>
-              <button name={`delete-${note.id}`} onClick={() => setNoteToDelete(note)}>Delete</button>
+              <button 
+                data-testid={`edit-${note.id}`} 
+                onClick={() => setEditingNote(note)}
+              >
+                Edit
+              </button>
+              <button 
+                data-testid={`delete-${note.id}`} 
+                onClick={() => setNoteToDelete(note)}
+              >
+                Delete
+              </button>
             </div>
           </div>
           {note.author && <small>By {note.author.name}</small>}<br />
@@ -46,7 +61,7 @@ export const NotesList: React.FC = () => {
       ))}
 
       <div className="notes-count">
-        <span>Total notes: {size}</span>
+        <span data-testid="total-notes">Total notes: {size}</span>
       </div>
 
       {editingNote && (

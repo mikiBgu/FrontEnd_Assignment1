@@ -30,7 +30,7 @@ Assignment Completion Checklist
      - Input: `name="text_input_new_note"`
      - Save button: `name="text_input_save_new_note"`
      - Cancel button: `name="text_input_cancel_new_note"`
-   - [ ] Implement notification area with class "notification" and proper messages
+   - [X] Implement notification area with class "notification" and proper messages
    - [ ] Complete the 4 Playwright tests in `frontend/playwright-tests/test.spec.ts`
    - [ ] Ensure frontend works with both MongoDB backend and JSON server:
      - Test with MongoDB backend on port 3001
