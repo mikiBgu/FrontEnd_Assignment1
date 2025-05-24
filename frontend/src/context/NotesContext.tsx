@@ -131,7 +131,26 @@ export const NotesProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       setIsLoading(true);
       await axios.delete(`http://localhost:3001/api/notes/${id}`);
       showNotification('Note deleted successfully', 'success');
-      await fetchNotes(currentPage, limit, perPage);
+      // Fetch notes for the current page
+      const response = await axios.get<Note[]>('http://localhost:3001/api/notes', {
+        params: {
+          _page: currentPage,
+          _limit: limit,
+          _perPage: perPage
+        }
+      });
+      const updatedNotes = response.data;
+      const totalNotes = parseInt(response.headers['x-total-count'] || '0', 10);
+      const pageCount = totalNotes % limit === 0 ? totalNotes / limit : Math.ceil(totalNotes / limit);
+      setSize(totalNotes);
+      setLastPage(pageCount);
+      generatePageNumbers(currentPage, pageCount);
+      // If the current page is now empty and not the first page, go to the previous page
+      if (updatedNotes.length === 0 && currentPage > 1) {
+        setCurrentPage(currentPage - 1);
+      } else {
+        setNotes(updatedNotes);
+      }
     } catch (error) {
       console.error('Error deleting note:', error);
       showNotification('Failed to delete note', 'error');
