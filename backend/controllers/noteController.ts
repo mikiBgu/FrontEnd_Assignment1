@@ -72,5 +72,50 @@ export const noteController = {
     } catch (error) {
       res.status(500).json({ error: 'Error deleting note' });
     }
+  },
+
+  // Get note by index
+  async getNoteByIndex(req: Request, res: Response): Promise<void> {
+    try {
+      const index = parseInt(req.params.i);
+      const note = await noteService.getNoteByIndex(index);
+      if (!note) {
+        res.status(404).json({ error: 'Note not found' });
+        return;
+      }
+      res.json(note);
+    } catch (error) {
+      res.status(500).json({ error: 'Error fetching note by index' });
+    }
+  },
+
+  // Update note by index
+  async updateNoteByIndex(req: Request, res: Response): Promise<void> {
+    try {
+      const index = parseInt(req.params.i);
+      const note = await noteService.updateNoteByIndex(index, req.body);
+      if (!note) {
+        res.status(404).json({ error: 'Note not found' });
+        return;
+      }
+      res.json(note);
+    } catch (error) {
+      res.status(400).json({ error: 'Error updating note by index' });
+    }
+  },
+
+  // Delete note by index
+  async deleteNoteByIndex(req: Request, res: Response): Promise<void> {
+    try {
+      const index = parseInt(req.params.i);
+      const note = await noteService.deleteNoteByIndex(index);
+      if (!note) {
+        res.status(404).json({ error: 'Note not found' });
+        return;
+      }
+      res.status(204).send();
+    } catch (error) {
+      res.status(500).json({ error: 'Error deleting note by index' });
+    }
   }
 }; 

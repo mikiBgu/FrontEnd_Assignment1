@@ -48,4 +48,26 @@ export class NoteService {
   async deleteNote(id: string): Promise<INote | null> {
     return Note.findByIdAndDelete(id);
   }
+
+  // Get note by index
+  async getNoteByIndex(index: number): Promise<INote | null> {
+    const notes = await Note.find({}).sort({ _id: -1 });
+    return notes[index] || null;
+  }
+
+  // Update note by index
+  async updateNoteByIndex(index: number, noteData: Partial<INote>): Promise<INote | null> {
+    const notes = await Note.find({}).sort({ _id: -1 });
+    const note = notes[index];
+    if (!note) return null;
+    return this.updateNote(note.id, noteData);
+  }
+
+  // Delete note by index
+  async deleteNoteByIndex(index: number): Promise<INote | null> {
+    const notes = await Note.find({}).sort({ _id: -1 });
+    const note = notes[index];
+    if (!note) return null;
+    return this.deleteNote(note.id);
+  }
 } 
