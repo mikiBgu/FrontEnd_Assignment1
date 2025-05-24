@@ -32,7 +32,7 @@ Assignment Completion Checklist
      - Cancel button: `name="text_input_cancel_new_note"`
    - [X] Implement notification area with class "notification" and proper messages
    - [X] Complete the 4 Playwright tests in `frontend/playwright-tests/test.spec.ts`
-   - [ ] Ensure frontend works with both MongoDB backend and JSON server:
+   - [X] Ensure frontend works with both MongoDB backend and JSON server:
      - Test with MongoDB backend on port 3001
      - Test with JSON server: `npx json-server --port 3001 --watch ./data/notes.json`
 

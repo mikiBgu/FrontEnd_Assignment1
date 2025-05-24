@@ -1,3 +1,6 @@
+**/node_modules
+
+
 # Logs
 logs
 *.log
@@ -32,3 +35,7 @@ package-lock.json
 
 assignment_checklist.txt
 
+backend/log.txt
+backend/.env
+backend/package-lock.json
+frontend/package-lock.json
