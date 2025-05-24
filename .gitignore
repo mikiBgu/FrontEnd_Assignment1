@@ -1,6 +1,5 @@
 **/node_modules
 
-
 # Logs
 logs
 *.log
@@ -26,16 +25,17 @@ dist-ssr
 *.sln
 *.sw?
 
-(node_modules
+# Dependencies
 package-lock.json
-*.json)
+*.json
 
-./backend/.env
-./backend/logs.txt
-
-assignment_checklist.txt
-
-backend/log.txt
+# Environment files
+.env
+**/.env
 backend/.env
-backend/package-lock.json
-frontend/package-lock.json
+frontend/.env
+
+# Project specific files
+assignment_checklist.txt
+backend/logs.txt
+backend/log.txt
