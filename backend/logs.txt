@@ -333,3 +333,13 @@
 [2025-05-24T11:40:58.524Z] [INFO] GET /?_page=2&_limit=10&_perPage=10 - 304 - 301ms
 [2025-05-24T11:41:02.801Z] [INFO] GET /api/notes?_page=1&_limit=10&_perPage=10 - Started
 [2025-05-24T11:41:03.099Z] [INFO] GET /?_page=1&_limit=10&_perPage=10 - 304 - 298ms
+[2025-05-24T11:47:18.824Z] [INFO] GET /api/notes?_page=1&_limit=10&_perPage=10 - Started
+[2025-05-24T11:47:20.662Z] [INFO] GET /?_page=1&_limit=10&_perPage=10 - 304 - 1838ms
+[2025-05-24T11:47:20.673Z] [INFO] GET /api/notes?_page=1&_limit=10&_perPage=10 - Started
+[2025-05-24T11:47:20.914Z] [INFO] GET /?_page=1&_limit=10&_perPage=10 - 304 - 241ms
+[2025-05-24T11:47:24.765Z] [INFO] GET /api/notes?_page=1&_limit=10&_perPage=10 - Started
+[2025-05-24T11:47:25.026Z] [INFO] GET /?_page=1&_limit=10&_perPage=10 - 304 - 261ms
+[2025-05-24T11:47:25.030Z] [INFO] GET /api/notes?_page=1&_limit=10&_perPage=10 - Started
+[2025-05-24T11:47:25.314Z] [INFO] GET /?_page=1&_limit=10&_perPage=10 - 304 - 284ms
+[2025-05-24T11:47:27.486Z] [INFO] GET /api/notes?_page=2&_limit=10&_perPage=10 - Started
+[2025-05-24T11:47:27.744Z] [INFO] GET /?_page=2&_limit=10&_perPage=10 - 304 - 258ms

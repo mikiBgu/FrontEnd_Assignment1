@@ -27,5 +27,6 @@ dist-ssr
 package-lock.json
 *.json)
 
-./backend/process.env
+./backend/.env
+./backend/logs.txt
 
