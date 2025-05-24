@@ -39,15 +39,16 @@ export const NoteForm: React.FC<NoteFormProps> = ({ note, onClose }) => {
   };
 
   return (
-    <div className="note-form-overlay">
+    <div className="note-form-overlay" data-testid="note-form-overlay">
       <div className="note-form">
         <h2>{note ? 'Edit Note' : 'Create New Note'}</h2>
-        <form onSubmit={handleSubmit}>
+        <form onSubmit={handleSubmit} data-testid={note ? `edit-form-${note.id}` : 'create-form'}>
           <div className="form-group">
             <label htmlFor="title">Title:</label>
             <input
               type="text"
               id="title"
+              data-testid={note ? `text_input-${note.id}` : 'text_input_new_note'}
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               required
@@ -59,6 +60,7 @@ export const NoteForm: React.FC<NoteFormProps> = ({ note, onClose }) => {
             <input
               type="text"
               id="authorName"
+              data-testid={note ? `author_name-${note.id}` : 'author_name_new_note'}
               value={authorName}
               onChange={(e) => setAuthorName(e.target.value)}
             />
@@ -69,6 +71,7 @@ export const NoteForm: React.FC<NoteFormProps> = ({ note, onClose }) => {
             <input
               type="email"
               id="authorEmail"
+              data-testid={note ? `author_email-${note.id}` : 'author_email_new_note'}
               value={authorEmail}
               onChange={(e) => setAuthorEmail(e.target.value)}
             />
@@ -78,6 +81,7 @@ export const NoteForm: React.FC<NoteFormProps> = ({ note, onClose }) => {
             <label htmlFor="content">Content:</label>
             <textarea
               id="content"
+              data-testid={note ? `content-${note.id}` : 'content_new_note'}
               value={content}
               onChange={(e) => setContent(e.target.value)}
               required
@@ -85,8 +89,19 @@ export const NoteForm: React.FC<NoteFormProps> = ({ note, onClose }) => {
           </div>
 
           <div className="form-actions">
-            <button type="submit">{note ? 'Update' : 'Create'}</button>
-            <button type="button" onClick={onClose}>Cancel</button>
+            <button 
+              type="submit"
+              data-testid={note ? `text_input_save-${note.id}` : 'text_input_save_new_note'}
+            >
+              {note ? 'Update' : 'Create'}
+            </button>
+            <button 
+              type="button" 
+              onClick={onClose}
+              data-testid={note ? `text_input_cancel-${note.id}` : 'text_input_cancel_new_note'}
+            >
+              Cancel
+            </button>
           </div>
         </form>
       </div>

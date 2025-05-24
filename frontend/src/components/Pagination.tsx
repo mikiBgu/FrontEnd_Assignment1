@@ -15,24 +15,24 @@ export const Pagination: React.FC = () => {
   } = useNotes();
 
   return (
-    <div className="pagination-controls">
+    <div className="pagination-controls" data-testid="pagination-controls">
       <button
-        name="first"
+        data-testid="first-page"
         onClick={handleFirstPage}
-        disabled={currentPage === 1 || isLoading}
+        disabled={currentPage <= 1 || isLoading}
       >
         First Page
       </button>
       <button
-        name="previous"
+        data-testid="prev-page"
         onClick={handlePrevPage}
-        disabled={currentPage === 1 || isLoading}
+        disabled={currentPage <= 1 || isLoading}
       >
         Previous Page
       </button>
       {pageNumberButtons.map(pageNum => (
         <button
-          name={"page-" + pageNum}
+          data-testid={`page-${pageNum}`}
           key={pageNum}
           onClick={() => handleClickPage(pageNum)}
           style={{
@@ -46,20 +46,19 @@ export const Pagination: React.FC = () => {
         </button>
       ))}
       <button
-        name="next"
+        data-testid="next-page"
         onClick={handleNextPage}
-        disabled={currentPage === lastPage || isLoading}
+        disabled={currentPage >= lastPage || isLoading}
       >
         Next Page
       </button>
       <button
-        name="last"
+        data-testid="last-page"
         onClick={handleLastPage}
-        disabled={currentPage === lastPage || isLoading}
+        disabled={currentPage >= lastPage || isLoading}
       >
         Last Page
       </button>
     </div>
-    
   );
 }; 

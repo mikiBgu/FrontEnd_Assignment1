@@ -110,7 +110,31 @@ h1 {
   justify-content: center;
   gap: 0.5rem;
   margin-top: 2rem;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
+  width: 100%;
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 0 1rem;
+  box-sizing: border-box;
+}
+
+.pagination-controls button {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding: 0.6em 0.4em;
+  font-size: clamp(0.65em, 1.5vw, 0.85em);
+  max-width: 100%;
+}
+
+.pagination-controls button[data-testid^="page-"] {
+  flex: 0.4;
+  min-width: 2.5em;
+  font-size: 0.9em;
+  padding: 0.6em 0.8em;
 }
 
 button {
@@ -239,5 +263,105 @@ button:disabled {
   .form-group textarea {
     background-color: #f9f9f9;
     color: #213547;
+  }
+}
+
+.notification {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  padding: 15px 25px;
+  border-radius: 4px;
+  color: white;
+  font-weight: 500;
+  z-index: 1000;
+  cursor: pointer;
+  animation: slideIn 0.3s ease-out;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+.notification.success {
+  background-color: #4caf50;
+}
+
+.notification.error {
+  background-color: #f44336;
+}
+
+.notification.info {
+  background-color: #2196f3;
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.confirmation-dialog-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.confirmation-dialog {
+  background-color: #1a1a1a;
+  padding: 2rem;
+  border-radius: 8px;
+  width: 90%;
+  max-width: 400px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.confirmation-dialog h3 {
+  margin: 0 0 1rem 0;
+  color: #646cff;
+}
+
+.confirmation-dialog p {
+  margin: 0 0 1.5rem 0;
+  line-height: 1.5;
+}
+
+.confirmation-dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+}
+
+.confirmation-dialog .cancel-button {
+  background-color: transparent;
+  border: 1px solid #666;
+}
+
+.confirmation-dialog .confirm-button {
+  background-color: #f44336;
+  color: white;
+}
+
+.confirmation-dialog .confirm-button:hover {
+  background-color: #d32f2f;
+  border-color: #d32f2f;
+}
+
+@media (prefers-color-scheme: light) {
+  .confirmation-dialog {
+    background-color: #ffffff;
+  }
+  
+  .confirmation-dialog .cancel-button {
+    border-color: #ccc;
   }
 }

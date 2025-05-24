@@ -1,3 +1,6 @@
+**/node_modules
+
+
 # Logs
 logs
 *.log
@@ -27,5 +30,12 @@ dist-ssr
 package-lock.json
 *.json)
 
-./backend/process.env
+./backend/.env
+./backend/logs.txt
 
+assignment_checklist.txt
+
+backend/log.txt
+backend/.env
+backend/package-lock.json
+frontend/package-lock.json

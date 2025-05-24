@@ -5,25 +5,6 @@ dotenv.config();
 
 mongoose.set('strictQuery', false);
 
-const url = process.env.MONGODB_URI;
-
-if (!url) {
-  console.log('MongoDB URI is not defined in environment variables');
-  process.exit(1);
-}
-
-console.log('connecting to', url);
-
-mongoose.connect(url, {
-  dbName: 'noteApp'
-})
-  .then(() => {
-    console.log('connected to MongoDB');
-  })
-  .catch((error: Error) => {
-    console.log('error connecting to MongoDB:', error.message);
-  });
-
 export interface INote extends Document {
   title: string;
   author: {
@@ -50,6 +31,30 @@ noteSchema.set('toJSON', {
   }
 });
 
-const Note: Model<INote> = mongoose.model<INote>('Note', noteSchema);
+// Create a function to get the Note model for a specific connection
+export const getNoteModel = (connection: mongoose.Connection) => {
+  return connection.model<INote>('Note', noteSchema);
+};
 
+// Function to connect to the production database
+export const connectToDatabase = async () => {
+  const url = process.env.MONGODB_URI;
+  if (!url) {
+    console.log('MongoDB URI is not defined in environment variables');
+    process.exit(1);
+  }
+
+  try {
+    await mongoose.connect(url, {
+      dbName: 'noteApp'
+    });
+    console.log('connected to MongoDB');
+  } catch (error) {
+    console.log('error connecting to MongoDB:', error);
+    process.exit(1);
+  }
+};
+
+// Default export for production use
+const Note = mongoose.model<INote>('Note', noteSchema);
 export default Note;

@@ -1,0 +1,71 @@
+Assignment Completion Checklist
+=============================
+
+1. Backend Requirements:
+   - [X] Ensure MongoDB connection is properly configured in `backend/config/`
+   - [X] Verify all required REST endpoints are implemented:
+     - GET `/notes` (with pagination and X-Total-Count header)
+     - GET `/notes/:id`
+     - POST `/notes`
+     - PUT `/notes/:id`
+     - DELETE `/notes/:id`
+     - GET `/notes/by-index/:i`
+     - PUT `/notes/by-index/:i`
+     - DELETE `/notes/by-index/:i`
+   - [X] Implement logging middleware that writes to `log.txt` with timestamp, method, route, and body
+   - [X] Ensure notes are sorted by MongoDB `_id` (newest first)
+   - [X] Implement proper error handling middleware
+   - [X] Add health check endpoint (`/health`)
+   - [X] Complete the 4 Jest tests in `backend/tests/crud.test.ts`
+
+2. Frontend Requirements:
+   - [X] Verify all components have proper data-testid attributes:
+     - Edit button: `data-testid="edit-<note_id>"`
+     - Delete button: `name="delete-<note_id>"`
+     - Text input: `name="text_input-<note_id>"`
+     - Save button: `data-testid="text_input_save-<note_id>"`
+     - Cancel button: `data-testid="text_input_cancel-<note_id>"`
+   - [X] Add new note functionality:
+     - Button: `name="add_new_note"`
+     - Input: `name="text_input_new_note"`
+     - Save button: `name="text_input_save_new_note"`
+     - Cancel button: `name="text_input_cancel_new_note"`
+   - [X] Implement notification area with class "notification" and proper messages
+   - [X] Complete the 4 Playwright tests in `frontend/playwright-tests/test.spec.ts`
+   - [X] Ensure frontend works with both MongoDB backend and JSON server:
+     - Test with MongoDB backend on port 3001
+     - Test with JSON server: `npx json-server --port 3001 --watch ./data/notes.json`
+
+3. Configuration and Setup:
+   - [ ] Ensure `.env` file is properly configured and in `.gitignore`
+   - [ ] Verify `package.json` scripts are correctly set up:
+     - `start`: node server.ts
+     - `dev`: NODE_ENV=dev nodemon server.ts
+     - `test`: jest
+   - [ ] Make sure the repository is private and collaborators are added
+   - [ ] Tag the submission commit as "submission_hw2"
+
+4. Testing:
+   - [ ] Run the presubmission script to verify everything works:
+     ```bash
+     bash presubmission.sh <your_repo_url> ./.env
+     ```
+   - [ ] Test both frontend and backend locally:
+     - Frontend on port 3000
+     - Backend on port 3001
+   - [ ] Verify all tests pass:
+     - Backend Jest tests
+     - Frontend Playwright tests
+
+5. Documentation:
+   - [ ] Complete the theoretical questions form
+
+6. JSON Server Compatibility:
+   - [ ] Create and maintain `./data/notes.json` file
+   - [ ] Test frontend with JSON server:
+     ```bash
+     npx json-server --port 3001 --watch ./data/notes.json
+     ```
+   - [ ] Verify all CRUD operations work with JSON server
+
+Note: Check each item as you complete it. This will help ensure nothing is missed before submission. 

@@ -1,5 +1,7 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import axios from 'axios';
+import { useNotification } from './NotificationContext';
+import { initializeApiConfig, getApiEndpoint } from '../config';
 
 interface Author {
   name: string;
@@ -34,6 +36,7 @@ interface NotesContextType {
 const NotesContext = createContext<NotesContextType | undefined>(undefined);
 
 export const NotesProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const { showNotification } = useNotification();
   const [notes, setNotes] = useState<Note[]>([]);
   const [size, setSize] = useState(0);
   const [currentPage, setCurrentPage] = useState(1);
@@ -71,7 +74,7 @@ export const NotesProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const fetchNotes = async (page: number, limit: number, perPage: number) => {
     try {
       setIsLoading(true);
-      const response = await axios.get<Note[]>('http://localhost:3001/api/notes', {
+      const response = await axios.get<Note[]>(getApiEndpoint('notes'), {
         params: {
           _page: page,
           _limit: limit,
@@ -88,6 +91,7 @@ export const NotesProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       generatePageNumbers(page, pageCount);
     } catch (error) {
       console.error('Error fetching notes:', error);
+      showNotification('Failed to fetch notes', 'error');
     } finally {
       setIsLoading(false);
     }
@@ -96,11 +100,12 @@ export const NotesProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const createNote = async (note: Omit<Note, 'id'>) => {
     try {
       setIsLoading(true);
-      await axios.post<Note>('http://localhost:3001/api/notes', note);
-      // Refresh the current page to show the new note
+      await axios.post<Note>(getApiEndpoint('notes'), note);
+      showNotification('Note created successfully', 'success');
       await fetchNotes(currentPage, limit, perPage);
     } catch (error) {
       console.error('Error creating note:', error);
+      showNotification('Failed to create note', 'error');
       throw error;
     } finally {
       setIsLoading(false);
@@ -110,11 +115,12 @@ export const NotesProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const updateNote = async (id: string, note: Partial<Note>) => {
     try {
       setIsLoading(true);
-      await axios.put<Note>(`http://localhost:3001/api/notes/${id}`, note);
-      // Refresh the current page to show the updated note
+      await axios.put<Note>(getApiEndpoint(`notes/${id}`), note);
+      showNotification('Note updated successfully', 'success');
       await fetchNotes(currentPage, limit, perPage);
     } catch (error) {
       console.error('Error updating note:', error);
+      showNotification('Failed to update note', 'error');
       throw error;
     } finally {
       setIsLoading(false);
@@ -124,11 +130,31 @@ export const NotesProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const deleteNote = async (id: string) => {
     try {
       setIsLoading(true);
-      await axios.delete(`http://localhost:3001/api/notes/${id}`);
-      // Refresh the current page to show the updated list
-      await fetchNotes(currentPage, limit, perPage);
+      await axios.delete(getApiEndpoint(`notes/${id}`));
+      showNotification('Note deleted successfully', 'success');
+      // Fetch notes for the current page
+      const response = await axios.get<Note[]>(getApiEndpoint('notes'), {
+        params: {
+          _page: currentPage,
+          _limit: limit,
+          _perPage: perPage
+        }
+      });
+      const updatedNotes = response.data;
+      const totalNotes = parseInt(response.headers['x-total-count'] || '0', 10);
+      const pageCount = totalNotes % limit === 0 ? totalNotes / limit : Math.ceil(totalNotes / limit);
+      setSize(totalNotes);
+      setLastPage(pageCount);
+      generatePageNumbers(currentPage, pageCount);
+      // If the current page is now empty and not the first page, go to the previous page
+      if (updatedNotes.length === 0 && currentPage > 1) {
+        setCurrentPage(currentPage - 1);
+      } else {
+        setNotes(updatedNotes);
+      }
     } catch (error) {
       console.error('Error deleting note:', error);
+      showNotification('Failed to delete note', 'error');
       throw error;
     } finally {
       setIsLoading(false);
@@ -136,7 +162,9 @@ export const NotesProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   };
 
   useEffect(() => {
-    fetchNotes(currentPage, limit, perPage);
+    initializeApiConfig().then(() => {
+      fetchNotes(currentPage, limit, perPage);
+    });
   }, [currentPage]);
 
   const getPrevPage = (currentPage: number) =>

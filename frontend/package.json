@@ -4,18 +4,19 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
+    "start": "vite --port 3000",
     "dev": "vite --port 3000",
     "lint": "eslint .",
     "clean": "rm -rf node_modules package-lock.json"
   },
   "devDependencies": {
+    "@playwright/test": "^1.52.0",
     "@vitejs/plugin-react": "^4.4.1",
     "eslint": "^9.25.0",
     "typescript": "~5.7.2",
     "vite": "^6.3.1"
   },
   "dependencies": {
-    "@playwright/test": "^1.52.0",
     "@types/react": "^19.1.2",
     "@types/react-dom": "^19.1.2",
     "axios": "^1.8.4",
