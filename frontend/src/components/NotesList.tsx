@@ -1,23 +1,24 @@
 import React, { useState } from 'react';
 import { useNotes } from '../context/NotesContext';
 import { NoteForm } from './NoteForm';
+import { ConfirmationDialog } from './ConfirmationDialog';
 
 export const NotesList: React.FC = () => {
   const { notes, size, isLoading, deleteNote } = useNotes();
   const [editingNote, setEditingNote] = useState<typeof notes[0] | null>(null);
   const [isCreating, setIsCreating] = useState(false);
+  const [noteToDelete, setNoteToDelete] = useState<typeof notes[0] | null>(null);
 
   if (isLoading) {
     return <div>Loading...</div>;
   }
 
   const handleDelete = async (id: string) => {
-    if (window.confirm('Are you sure you want to delete this note?')) {
-      try {
-        await deleteNote(id);
-      } catch (error) {
-        console.error('Error deleting note:', error);
-      }
+    try {
+      await deleteNote(id);
+      setNoteToDelete(null);
+    } catch (error) {
+      console.error('Error deleting note:', error);
     }
   };
 
@@ -26,7 +27,7 @@ export const NotesList: React.FC = () => {
       <div className="notes-header">
         <h1>All Notes</h1>
         <div className="notes-actions">
-          <button onClick={() => setIsCreating(true)}>Create New Note</button>
+          <button name="add_new_note" onClick={() => setIsCreating(true)}>Create New Note</button>
         </div>
       </div>
 
@@ -35,8 +36,8 @@ export const NotesList: React.FC = () => {
           <div className="note-header">
             <h3>{note.title}</h3>
             <div className="note-actions">
-              <button onClick={() => setEditingNote(note)}>Edit</button>
-              <button onClick={() => handleDelete(note.id)}>Delete</button>
+              <button data-testid={`edit-${note.id}`} onClick={() => setEditingNote(note)}>Edit</button>
+              <button name={`delete-${note.id}`} onClick={() => setNoteToDelete(note)}>Delete</button>
             </div>
           </div>
           {note.author && <small>By {note.author.name}</small>}<br />
@@ -60,6 +61,14 @@ export const NotesList: React.FC = () => {
           onClose={() => setIsCreating(false)}
         />
       )}
+
+      <ConfirmationDialog
+        isOpen={!!noteToDelete}
+        title="Delete Note"
+        message={`Are you sure you want to delete the note "${noteToDelete?.title}"?`}
+        onConfirm={() => noteToDelete && handleDelete(noteToDelete.id)}
+        onCancel={() => setNoteToDelete(null)}
+      />
     </>
   );
 }; 

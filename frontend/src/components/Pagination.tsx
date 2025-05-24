@@ -19,14 +19,14 @@ export const Pagination: React.FC = () => {
       <button
         name="first"
         onClick={handleFirstPage}
-        disabled={currentPage === 1 || isLoading}
+        disabled={currentPage <= 1 || isLoading}
       >
         First Page
       </button>
       <button
         name="previous"
         onClick={handlePrevPage}
-        disabled={currentPage === 1 || isLoading}
+        disabled={currentPage <= 1 || isLoading}
       >
         Previous Page
       </button>
@@ -48,14 +48,14 @@ export const Pagination: React.FC = () => {
       <button
         name="next"
         onClick={handleNextPage}
-        disabled={currentPage === lastPage || isLoading}
+        disabled={currentPage >= lastPage || isLoading}
       >
         Next Page
       </button>
       <button
         name="last"
         onClick={handleLastPage}
-        disabled={currentPage === lastPage || isLoading}
+        disabled={currentPage >= lastPage || isLoading}
       >
         Last Page
       </button>

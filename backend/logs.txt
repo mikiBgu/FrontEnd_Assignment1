@@ -1,383 +1,257 @@
-[2025-05-23T14:51:18.934Z] INFO: GET /api/notes?_page=1&_limit=10&_perPage=10 - Started
-[2025-05-23T14:51:19.335Z] INFO: GET /?_page=1&_limit=10&_perPage=10 - 304 - 401ms
-[2025-05-23T14:51:19.345Z] INFO: GET /api/notes?_page=1&_limit=10&_perPage=10 - Started
-[2025-05-23T14:51:19.602Z] INFO: GET /?_page=1&_limit=10&_perPage=10 - 304 - 257ms
-[2025-05-23T14:52:25.061Z] INFO: GET /api/notes?_page=1&_limit=10&_perPage=10 - Started
-[2025-05-23T14:52:25.330Z] INFO: GET /?_page=1&_limit=10&_perPage=10 - 304 - 269ms
-[2025-05-23T14:52:25.332Z] INFO: GET /api/notes?_page=1&_limit=10&_perPage=10 - Started
-[2025-05-23T14:52:25.576Z] INFO: GET /?_page=1&_limit=10&_perPage=10 - 304 - 244ms
-[2025-05-23T14:54:15.591Z] INFO: GET /api/notes?_page=1&_limit=10&_perPage=10 - Started
-[2025-05-23T14:54:15.828Z] INFO: GET /api/notes?_page=1&_limit=10&_perPage=10 - Started
-[2025-05-23T14:54:17.097Z] INFO: GET /?_page=1&_limit=10&_perPage=10 - 200 - 1269ms
-[2025-05-23T14:54:17.101Z] INFO: GET /api/notes?_page=1&_limit=10&_perPage=10 - Started
-[2025-05-23T14:54:17.361Z] INFO: GET /?_page=1&_limit=10&_perPage=10 - 304 - 260ms
-[2025-05-23T14:54:30.437Z] INFO: PUT /api/notes/682f6966affaac6f347453a2 - Started
-[2025-05-23T14:54:30.569Z] INFO: PUT /682f6966affaac6f347453a2 - 200 - 132ms
-[2025-05-23T14:54:30.575Z] INFO: GET /api/notes?_page=1&_limit=10&_perPage=10 - Started
-[2025-05-23T14:54:30.821Z] INFO: GET /?_page=1&_limit=10&_perPage=10 - 304 - 246ms
-[2025-05-23T14:54:38.875Z] INFO: PUT /api/notes/682f6b2c127cec2f65b63aa0 - Started
-[2025-05-23T14:54:39.000Z] INFO: PUT /682f6b2c127cec2f65b63aa0 - 200 - 125ms
-[2025-05-23T14:54:39.007Z] INFO: GET /api/notes?_page=1&_limit=10&_perPage=10 - Started
-[2025-05-23T14:54:39.256Z] INFO: GET /?_page=1&_limit=10&_perPage=10 - 304 - 249ms
-[2025-05-23T14:54:43.058Z] INFO: PUT /api/notes/682f7b0ce5b6b4e53d45ab47 - Started
-[2025-05-23T14:54:43.183Z] INFO: PUT /682f7b0ce5b6b4e53d45ab47 - 200 - 125ms
-[2025-05-23T14:54:43.188Z] INFO: GET /api/notes?_page=1&_limit=10&_perPage=10 - Started
-[2025-05-23T14:54:43.437Z] INFO: GET /?_page=1&_limit=10&_perPage=10 - 304 - 249ms
-[2025-05-23T14:54:47.887Z] INFO: PUT /api/notes/682f6966affaac6f347453a2 - Started
-[2025-05-23T14:54:48.010Z] INFO: PUT /682f6966affaac6f347453a2 - 200 - 123ms
-[2025-05-23T14:54:48.014Z] INFO: GET /api/notes?_page=1&_limit=10&_perPage=10 - Started
-[2025-05-23T14:54:48.263Z] INFO: GET /?_page=1&_limit=10&_perPage=10 - 304 - 249ms
-[2025-05-23T14:56:19.049Z] INFO: GET /api/notes?_page=1&_limit=10&_perPage=10 - Started
-[2025-05-23T14:56:19.325Z] INFO: GET /?_page=1&_limit=10&_perPage=10 - 304 - 276ms
-[2025-05-23T14:56:19.330Z] INFO: GET /api/notes?_page=1&_limit=10&_perPage=10 - Started
-[2025-05-23T14:56:19.595Z] INFO: GET /?_page=1&_limit=10&_perPage=10 - 304 - 265ms
-[2025-05-23T14:56:49.565Z] INFO: GET /api/notes?_page=1&_limit=10&_perPage=10 - Started
-[2025-05-23T14:56:49.817Z] INFO: GET /?_page=1&_limit=10&_perPage=10 - 304 - 252ms
-[2025-05-23T14:56:49.818Z] INFO: GET /api/notes?_page=1&_limit=10&_perPage=10 - Started
-[2025-05-23T14:56:50.068Z] INFO: GET /?_page=1&_limit=10&_perPage=10 - 304 - 250ms
-[2025-05-23T14:56:55.170Z] INFO: PATCH /api/notes/683055f7269720bd030ca43d - Started
-[2025-05-23T14:56:55.174Z] INFO: PATCH /api/notes/683055f7269720bd030ca43d - 404 - 4ms
-[2025-05-23T14:56:58.613Z] INFO: PATCH /api/notes/683055f7269720bd030ca43d - Started
-[2025-05-23T14:56:58.615Z] INFO: PATCH /api/notes/683055f7269720bd030ca43d - 404 - 2ms
-[2025-05-23T14:56:59.507Z] INFO: PATCH /api/notes/683055f7269720bd030ca43d - Started
-[2025-05-23T14:56:59.509Z] INFO: PATCH /api/notes/683055f7269720bd030ca43d - 404 - 2ms
-[2025-05-23T14:56:59.678Z] INFO: PATCH /api/notes/683055f7269720bd030ca43d - Started
-[2025-05-23T14:56:59.680Z] INFO: PATCH /api/notes/683055f7269720bd030ca43d - 404 - 2ms
-[2025-05-23T14:56:59.899Z] INFO: PATCH /api/notes/683055f7269720bd030ca43d - Started
-[2025-05-23T14:56:59.902Z] INFO: PATCH /api/notes/683055f7269720bd030ca43d - 404 - 3ms
-[2025-05-23T14:57:03.633Z] INFO: PATCH /api/notes/683055f7269720bd030ca43d - Started
-[2025-05-23T14:57:03.635Z] INFO: PATCH /api/notes/683055f7269720bd030ca43d - 404 - 2ms
-[2025-05-23T14:57:08.531Z] INFO: PATCH /api/notes/683055f7269720bd030ca43d - Started
-[2025-05-23T14:57:08.534Z] INFO: PATCH /api/notes/683055f7269720bd030ca43d - 404 - 3ms
-[2025-05-23T14:57:15.387Z] INFO: POST /api/notes - Started
-[2025-05-23T14:57:15.533Z] INFO: POST / - 201 - 146ms
-[2025-05-23T14:57:15.539Z] INFO: GET /api/notes?_page=1&_limit=10&_perPage=10 - Started
-[2025-05-23T14:57:15.790Z] INFO: GET /?_page=1&_limit=10&_perPage=10 - 200 - 251ms
-[2025-05-23T15:07:06.885Z] [INFO] GET /api/notes?_page=1&_limit=10&_perPage=10 - Started
-[2025-05-23T15:07:07.192Z] [INFO] GET /?_page=1&_limit=10&_perPage=10 - 304 - 307ms
-[2025-05-23T15:07:07.196Z] [INFO] GET /api/notes?_page=1&_limit=10&_perPage=10 - Started
-[2025-05-23T15:07:07.458Z] [INFO] GET /?_page=1&_limit=10&_perPage=10 - 304 - 262ms
-[2025-05-23T15:07:24.587Z] [INFO] POST /api/notes - Started
-[2025-05-23T15:07:24.728Z] [INFO] POST / - 201 - 141ms
-[2025-05-23T15:07:24.733Z] [INFO] GET /api/notes?_page=1&_limit=10&_perPage=10 - Started
-[2025-05-23T15:07:25.043Z] [INFO] GET /?_page=1&_limit=10&_perPage=10 - 200 - 310ms
-[2025-05-23T16:46:53.386Z] [INFO] GET /api/notes?_page=1&_limit=10&_perPage=10 - Started
-[2025-05-23T16:46:54.965Z] [INFO] GET /?_page=1&_limit=10&_perPage=10 - 304 - 1579ms
-[2025-05-23T16:46:54.967Z] [INFO] GET /api/notes?_page=1&_limit=10&_perPage=10 - Started
-[2025-05-23T16:46:55.248Z] [INFO] GET /?_page=1&_limit=10&_perPage=10 - 304 - 281ms
-[2025-05-23T16:47:06.301Z] [INFO] GET /api/notes?_page=1&_limit=10&_perPage=10 - Started
-[2025-05-23T16:47:06.538Z] [INFO] GET /?_page=1&_limit=10&_perPage=10 - 304 - 237ms
-[2025-05-23T16:47:06.540Z] [INFO] GET /api/notes?_page=1&_limit=10&_perPage=10 - Started
-[2025-05-23T16:47:06.787Z] [INFO] GET /?_page=1&_limit=10&_perPage=10 - 304 - 247ms
-[2025-05-23T16:50:13.764Z] [INFO] GET /api/notes?_page=1&_limit=10&_perPage=10 - Started
-[2025-05-23T16:50:14.023Z] [INFO] GET /?_page=1&_limit=10&_perPage=10 - 304 - 259ms
-[2025-05-23T16:50:14.024Z] [INFO] GET /api/notes?_page=1&_limit=10&_perPage=10 - Started
-[2025-05-23T16:50:14.268Z] [INFO] GET /?_page=1&_limit=10&_perPage=10 - 304 - 244ms
-[2025-05-23T16:53:42.237Z] [INFO] GET /api/notes?_page=1&_limit=10&_perPage=10 - Started
-[2025-05-23T16:53:42.496Z] [INFO] GET /?_page=1&_limit=10&_perPage=10 - 304 - 259ms
-[2025-05-23T16:53:42.498Z] [INFO] GET /api/notes?_page=1&_limit=10&_perPage=10 - Started
-[2025-05-23T16:53:42.735Z] [INFO] GET /?_page=1&_limit=10&_perPage=10 - 304 - 237ms
-[2025-05-23T16:53:57.910Z] [INFO] POST /api/notes - Started
-[2025-05-23T16:53:58.046Z] [INFO] POST / - 201 - 136ms
-[2025-05-23T16:53:58.052Z] [INFO] GET /api/notes?_page=1&_limit=10&_perPage=10 - Started
-[2025-05-23T16:53:58.299Z] [INFO] GET /?_page=1&_limit=10&_perPage=10 - 200 - 248ms
-[2025-05-23T16:56:30.628Z] [INFO] GET /api/notes?_page=1&_limit=10&_perPage=10 - Started
-[2025-05-23T16:56:30.899Z] [INFO] GET /?_page=1&_limit=10&_perPage=10 - 304 - 271ms
-[2025-05-23T16:56:30.901Z] [INFO] GET /api/notes?_page=1&_limit=10&_perPage=10 - Started
-[2025-05-23T16:56:31.146Z] [INFO] GET /?_page=1&_limit=10&_perPage=10 - 304 - 245ms
-[2025-05-23T16:56:33.881Z] [INFO] DELETE /api/notes/6830a825dbad72de007d460a - Started
-[2025-05-23T16:56:34.006Z] [INFO] DELETE /6830a825dbad72de007d460a - 204 - 125ms
-[2025-05-23T16:56:34.010Z] [INFO] GET /api/notes?_page=1&_limit=10&_perPage=10 - Started
-[2025-05-23T16:56:34.252Z] [INFO] GET /?_page=1&_limit=10&_perPage=10 - 200 - 242ms
-[2025-05-23T16:56:41.923Z] [INFO] DELETE /api/notes/682f6966affaac6f347453a2 - Started
-[2025-05-23T16:56:42.049Z] [INFO] DELETE /682f6966affaac6f347453a2 - 204 - 126ms
-[2025-05-23T16:56:42.053Z] [INFO] GET /api/notes?_page=1&_limit=10&_perPage=10 - Started
-[2025-05-23T16:56:42.308Z] [INFO] GET /?_page=1&_limit=10&_perPage=10 - 200 - 255ms
-[2025-05-23T16:56:45.051Z] [INFO] DELETE /api/notes/682f6b2c127cec2f65b63aa0 - Started
-[2025-05-23T16:56:45.176Z] [INFO] DELETE /682f6b2c127cec2f65b63aa0 - 204 - 125ms
-[2025-05-23T16:56:45.180Z] [INFO] GET /api/notes?_page=1&_limit=10&_perPage=10 - Started
-[2025-05-23T16:56:45.428Z] [INFO] GET /?_page=1&_limit=10&_perPage=10 - 200 - 248ms
-[2025-05-23T16:56:47.384Z] [INFO] DELETE /api/notes/682f7a7c6b45dbd83508294c - Started
-[2025-05-23T16:56:47.508Z] [INFO] DELETE /682f7a7c6b45dbd83508294c - 204 - 124ms
-[2025-05-23T16:56:47.513Z] [INFO] GET /api/notes?_page=1&_limit=10&_perPage=10 - Started
-[2025-05-23T16:56:47.756Z] [INFO] GET /?_page=1&_limit=10&_perPage=10 - 200 - 243ms
-[2025-05-23T16:56:52.132Z] [INFO] DELETE /api/notes/682f7af97e72b57785135fa1 - Started
-[2025-05-23T16:56:52.260Z] [INFO] DELETE /682f7af97e72b57785135fa1 - 204 - 128ms
-[2025-05-23T16:56:52.264Z] [INFO] GET /api/notes?_page=1&_limit=10&_perPage=10 - Started
-[2025-05-23T16:56:52.564Z] [INFO] GET /?_page=1&_limit=10&_perPage=10 - 200 - 300ms
-[2025-05-23T16:56:55.902Z] [INFO] DELETE /api/notes/682f7b0ce5b6b4e53d45ab47 - Started
-[2025-05-23T16:56:56.028Z] [INFO] DELETE /682f7b0ce5b6b4e53d45ab47 - 204 - 126ms
-[2025-05-23T16:56:56.032Z] [INFO] GET /api/notes?_page=1&_limit=10&_perPage=10 - Started
-[2025-05-23T16:56:56.278Z] [INFO] GET /?_page=1&_limit=10&_perPage=10 - 200 - 246ms
-[2025-05-23T16:59:51.202Z] [INFO] GET /api/notes?_page=1&_limit=10&_perPage=10 - Started
-[2025-05-23T16:59:51.470Z] [INFO] GET /?_page=1&_limit=10&_perPage=10 - 304 - 268ms
-[2025-05-23T16:59:51.471Z] [INFO] GET /api/notes?_page=1&_limit=10&_perPage=10 - Started
-[2025-05-23T16:59:51.713Z] [INFO] GET /?_page=1&_limit=10&_perPage=10 - 304 - 242ms
-[2025-05-23T17:00:07.492Z] [INFO] POST /api/notes - Started
-[2025-05-23T17:00:07.632Z] [INFO] POST / - 201 - 140ms
-[2025-05-23T17:00:07.637Z] [INFO] GET /api/notes?_page=1&_limit=10&_perPage=10 - Started
-[2025-05-23T17:00:07.881Z] [INFO] GET /?_page=1&_limit=10&_perPage=10 - 200 - 244ms
-[2025-05-23T17:00:12.665Z] [INFO] PUT /api/notes/6830a997085d55308e3f780a - Started
-[2025-05-23T17:00:12.800Z] [INFO] PUT /6830a997085d55308e3f780a - 200 - 135ms
-[2025-05-23T17:00:12.806Z] [INFO] GET /api/notes?_page=1&_limit=10&_perPage=10 - Started
-[2025-05-23T17:00:13.055Z] [INFO] GET /?_page=1&_limit=10&_perPage=10 - 200 - 249ms
-[2025-05-23T17:00:20.852Z] [INFO] DELETE /api/notes/683055f7269720bd030ca43d - Started
-[2025-05-23T17:00:20.979Z] [INFO] DELETE /683055f7269720bd030ca43d - 204 - 128ms
-[2025-05-23T17:00:20.984Z] [INFO] GET /api/notes?_page=1&_limit=10&_perPage=10 - Started
-[2025-05-23T17:00:21.228Z] [INFO] GET /?_page=1&_limit=10&_perPage=10 - 200 - 244ms
-[2025-05-23T17:01:47.075Z] [INFO] GET /api/notes?_page=1&_limit=10&_perPage=10 - Started
-[2025-05-23T17:01:47.369Z] [INFO] GET /?_page=1&_limit=10&_perPage=10 - 304 - 294ms
-[2025-05-23T17:01:47.373Z] [INFO] GET /api/notes?_page=1&_limit=10&_perPage=10 - Started
-[2025-05-23T17:01:47.625Z] [INFO] GET /?_page=1&_limit=10&_perPage=10 - 304 - 252ms
-[2025-05-23T17:02:17.225Z] [INFO] GET /api/notes?_page=1&_limit=10&_perPage=10 - Started
-[2025-05-23T17:02:17.468Z] [INFO] GET /?_page=1&_limit=10&_perPage=10 - 304 - 243ms
-[2025-05-23T17:02:17.471Z] [INFO] GET /api/notes?_page=1&_limit=10&_perPage=10 - Started
-[2025-05-23T17:02:17.716Z] [INFO] GET /?_page=1&_limit=10&_perPage=10 - 304 - 245ms
-[2025-05-23T17:02:22.289Z] [INFO] GET /api/notes - Started
-[2025-05-23T17:02:22.534Z] [INFO] GET / - 200 - 245ms
-[2025-05-23T17:04:24.264Z] [INFO] GET /api/notes?_page=1&_limit=10&_perPage=10 - Started
-[2025-05-23T17:04:24.550Z] [INFO] GET /?_page=1&_limit=10&_perPage=10 - 304 - 286ms
-[2025-05-23T17:04:24.558Z] [INFO] GET /api/notes?_page=1&_limit=10&_perPage=10 - Started
-[2025-05-23T17:04:24.831Z] [INFO] GET /?_page=1&_limit=10&_perPage=10 - 304 - 273ms
-[2025-05-23T17:08:06.027Z] [INFO] GET /api/notes?_page=1&_limit=10&_perPage=10 - Started
-[2025-05-23T17:08:06.302Z] [INFO] GET /?_page=1&_limit=10&_perPage=10 - 304 - 275ms
-[2025-05-23T17:08:06.319Z] [INFO] GET /api/notes?_page=1&_limit=10&_perPage=10 - Started
-[2025-05-23T17:08:06.591Z] [INFO] GET /?_page=1&_limit=10&_perPage=10 - 304 - 272ms
-[2025-05-23T17:08:16.478Z] [INFO] GET /api/notes?_page=1&_limit=10&_perPage=10 - Started
-[2025-05-23T17:08:16.751Z] [INFO] GET /?_page=1&_limit=10&_perPage=10 - 304 - 273ms
-[2025-05-23T17:08:16.755Z] [INFO] GET /api/notes?_page=1&_limit=10&_perPage=10 - Started
-[2025-05-23T17:08:17.012Z] [INFO] GET /?_page=1&_limit=10&_perPage=10 - 304 - 257ms
-[2025-05-23T17:08:52.097Z] [INFO] GET /api/notes?_page=1&_limit=10&_perPage=10 - Started
-[2025-05-23T17:08:52.583Z] [INFO] GET /?_page=1&_limit=10&_perPage=10 - 304 - 486ms
-[2025-05-23T17:08:52.593Z] [INFO] GET /api/notes?_page=1&_limit=10&_perPage=10 - Started
-[2025-05-23T17:08:52.874Z] [INFO] GET /?_page=1&_limit=10&_perPage=10 - 304 - 281ms
-[2025-05-23T17:10:50.976Z] [INFO] GET /api/notes?_page=1&_limit=10&_perPage=10 - Started
-[2025-05-23T17:10:51.276Z] [INFO] GET /?_page=1&_limit=10&_perPage=10 - 304 - 300ms
-[2025-05-23T17:10:51.282Z] [INFO] GET /api/notes?_page=1&_limit=10&_perPage=10 - Started
-[2025-05-23T17:10:51.545Z] [INFO] GET /?_page=1&_limit=10&_perPage=10 - 304 - 263ms
-[2025-05-23T17:12:13.604Z] [INFO] GET /api/notes?_page=1&_limit=10&_perPage=10 - Started
-[2025-05-23T17:12:13.891Z] [INFO] GET /?_page=1&_limit=10&_perPage=10 - 304 - 287ms
-[2025-05-23T17:12:13.902Z] [INFO] GET /api/notes?_page=1&_limit=10&_perPage=10 - Started
-[2025-05-23T17:12:14.189Z] [INFO] GET /?_page=1&_limit=10&_perPage=10 - 304 - 287ms
-[2025-05-23T17:12:18.329Z] [INFO] GET /api/notes?_page=1&_limit=10&_perPage=10 - Started
-[2025-05-23T17:12:18.605Z] [INFO] GET /?_page=1&_limit=10&_perPage=10 - 304 - 276ms
-[2025-05-23T17:12:18.611Z] [INFO] GET /api/notes?_page=1&_limit=10&_perPage=10 - Started
-[2025-05-23T17:12:18.879Z] [INFO] GET /?_page=1&_limit=10&_perPage=10 - 304 - 268ms
-[2025-05-23T17:12:30.928Z] [INFO] GET /api/notes?_page=1&_limit=10&_perPage=10 - Started
-[2025-05-23T17:12:31.203Z] [INFO] GET /?_page=1&_limit=10&_perPage=10 - 304 - 275ms
-[2025-05-23T17:12:31.210Z] [INFO] GET /api/notes?_page=1&_limit=10&_perPage=10 - Started
-[2025-05-23T17:12:31.476Z] [INFO] GET /?_page=1&_limit=10&_perPage=10 - 304 - 266ms
-[2025-05-23T17:13:27.994Z] [INFO] GET /api/notes?_page=1&_limit=10&_perPage=10 - Started
-[2025-05-23T17:13:28.263Z] [INFO] GET /?_page=1&_limit=10&_perPage=10 - 304 - 269ms
-[2025-05-23T17:13:28.269Z] [INFO] GET /api/notes?_page=1&_limit=10&_perPage=10 - Started
-[2025-05-23T17:13:28.532Z] [INFO] GET /?_page=1&_limit=10&_perPage=10 - 304 - 263ms
-[2025-05-23T17:43:05.119Z] [INFO] GET /api/notes - Started
-[2025-05-23T17:43:05.241Z] [INFO] GET /api/notes?_page=1&_limit=10&_perPage=10 - Started
-[2025-05-23T17:43:06.051Z] [INFO] GET / - 304 - 932ms
-[2025-05-23T17:43:06.202Z] [INFO] GET /?_page=1&_limit=10&_perPage=10 - 304 - 961ms
-[2025-05-23T17:43:06.232Z] [INFO] GET /api/notes?_page=1&_limit=10&_perPage=10 - Started
-[2025-05-23T17:43:06.524Z] [INFO] GET /?_page=1&_limit=10&_perPage=10 - 304 - 292ms
-[2025-05-23T17:43:59.084Z] [INFO] POST /api/notes - Started
-[2025-05-23T17:43:59.261Z] [INFO] POST / - 201 - 177ms
-[2025-05-23T17:43:59.268Z] [INFO] GET /api/notes?_page=1&_limit=10&_perPage=10 - Started
-[2025-05-23T17:43:59.526Z] [INFO] GET /?_page=1&_limit=10&_perPage=10 - 200 - 257ms
-[2025-05-23T17:44:04.720Z] [INFO] GET /api/notes?_page=1&_limit=10&_perPage=10 - Started
-[2025-05-23T17:44:04.974Z] [INFO] GET /?_page=1&_limit=10&_perPage=10 - 304 - 254ms
-[2025-05-23T17:44:04.977Z] [INFO] GET /api/notes?_page=1&_limit=10&_perPage=10 - Started
-[2025-05-23T17:44:05.331Z] [INFO] GET /?_page=1&_limit=10&_perPage=10 - 304 - 354ms
-[2025-05-23T17:44:10.175Z] [INFO] DELETE /api/notes/6830b3df863ba9761e9cf406 - Started
-[2025-05-23T17:44:10.317Z] [INFO] DELETE /6830b3df863ba9761e9cf406 - 204 - 142ms
-[2025-05-23T17:44:10.324Z] [INFO] GET /api/notes?_page=1&_limit=10&_perPage=10 - Started
-[2025-05-23T17:44:10.583Z] [INFO] GET /?_page=1&_limit=10&_perPage=10 - 200 - 259ms
-[2025-05-24T11:21:21.090Z] [INFO] GET /api/notes?_page=1&_limit=10&_perPage=10 - Started
-[2025-05-24T11:21:22.995Z] [INFO] GET /?_page=1&_limit=10&_perPage=10 - 304 - 1905ms
-[2025-05-24T11:21:23.002Z] [INFO] GET /api/notes?_page=1&_limit=10&_perPage=10 - Started
-[2025-05-24T11:21:23.251Z] [INFO] GET /?_page=1&_limit=10&_perPage=10 - 304 - 249ms
-[2025-05-24T11:26:29.006Z] [INFO] GET /api/notes?_page=1&_limit=10&_perPage=10 - Started
-[2025-05-24T11:26:29.278Z] [INFO] GET /?_page=1&_limit=10&_perPage=10 - 304 - 272ms
-[2025-05-24T11:26:29.282Z] [INFO] GET /api/notes?_page=1&_limit=10&_perPage=10 - Started
-[2025-05-24T11:26:29.524Z] [INFO] GET /?_page=1&_limit=10&_perPage=10 - 304 - 242ms
-[2025-05-24T11:27:12.795Z] [INFO] POST /api/notes - Started
-[2025-05-24T11:27:12.949Z] [INFO] POST / - 201 - 154ms
-[2025-05-24T11:27:12.953Z] [INFO] GET /api/notes?_page=1&_limit=10&_perPage=10 - Started
-[2025-05-24T11:27:13.200Z] [INFO] GET /?_page=1&_limit=10&_perPage=10 - 200 - 247ms
-[2025-05-24T11:27:21.581Z] [INFO] POST /api/notes - Started
-[2025-05-24T11:27:21.722Z] [INFO] POST / - 201 - 141ms
-[2025-05-24T11:27:21.729Z] [INFO] GET /api/notes?_page=1&_limit=10&_perPage=10 - Started
-[2025-05-24T11:27:21.973Z] [INFO] GET /?_page=1&_limit=10&_perPage=10 - 200 - 244ms
-[2025-05-24T11:27:28.425Z] [INFO] POST /api/notes - Started
-[2025-05-24T11:27:28.567Z] [INFO] POST / - 201 - 142ms
-[2025-05-24T11:27:28.574Z] [INFO] GET /api/notes?_page=1&_limit=10&_perPage=10 - Started
-[2025-05-24T11:27:28.816Z] [INFO] GET /?_page=1&_limit=10&_perPage=10 - 200 - 242ms
-[2025-05-24T11:27:34.664Z] [INFO] POST /api/notes - Started
-[2025-05-24T11:27:34.796Z] [INFO] POST / - 201 - 132ms
-[2025-05-24T11:27:34.803Z] [INFO] GET /api/notes?_page=1&_limit=10&_perPage=10 - Started
-[2025-05-24T11:27:35.050Z] [INFO] GET /?_page=1&_limit=10&_perPage=10 - 200 - 247ms
-[2025-05-24T11:27:39.758Z] [INFO] POST /api/notes - Started
-[2025-05-24T11:27:39.893Z] [INFO] POST / - 201 - 135ms
-[2025-05-24T11:27:39.900Z] [INFO] GET /api/notes?_page=1&_limit=10&_perPage=10 - Started
-[2025-05-24T11:27:40.145Z] [INFO] GET /?_page=1&_limit=10&_perPage=10 - 200 - 245ms
-[2025-05-24T11:27:51.348Z] [INFO] POST /api/notes - Started
-[2025-05-24T11:27:51.475Z] [INFO] POST / - 201 - 127ms
-[2025-05-24T11:27:51.483Z] [INFO] GET /api/notes?_page=1&_limit=10&_perPage=10 - Started
-[2025-05-24T11:27:51.724Z] [INFO] GET /?_page=1&_limit=10&_perPage=10 - 200 - 241ms
-[2025-05-24T11:27:59.282Z] [INFO] POST /api/notes - Started
-[2025-05-24T11:27:59.428Z] [INFO] POST / - 201 - 146ms
-[2025-05-24T11:27:59.436Z] [INFO] GET /api/notes?_page=1&_limit=10&_perPage=10 - Started
-[2025-05-24T11:27:59.678Z] [INFO] GET /?_page=1&_limit=10&_perPage=10 - 200 - 242ms
-[2025-05-24T11:28:09.470Z] [INFO] POST /api/notes - Started
-[2025-05-24T11:28:09.599Z] [INFO] POST / - 201 - 129ms
-[2025-05-24T11:28:09.607Z] [INFO] GET /api/notes?_page=1&_limit=10&_perPage=10 - Started
-[2025-05-24T11:28:09.852Z] [INFO] GET /?_page=1&_limit=10&_perPage=10 - 200 - 245ms
-[2025-05-24T11:28:19.073Z] [INFO] POST /api/notes - Started
-[2025-05-24T11:28:19.196Z] [INFO] POST / - 201 - 123ms
-[2025-05-24T11:28:19.203Z] [INFO] GET /api/notes?_page=1&_limit=10&_perPage=10 - Started
-[2025-05-24T11:28:19.451Z] [INFO] GET /?_page=1&_limit=10&_perPage=10 - 200 - 248ms
-[2025-05-24T11:28:22.062Z] [INFO] GET /api/notes?_page=2&_limit=10&_perPage=10 - Started
-[2025-05-24T11:28:22.310Z] [INFO] GET /?_page=2&_limit=10&_perPage=10 - 200 - 248ms
-[2025-05-24T11:28:25.237Z] [INFO] GET /api/notes?_page=1&_limit=10&_perPage=10 - Started
-[2025-05-24T11:28:25.480Z] [INFO] GET /?_page=1&_limit=10&_perPage=10 - 304 - 243ms
-[2025-05-24T11:28:28.424Z] [INFO] GET /api/notes?_page=2&_limit=10&_perPage=10 - Started
-[2025-05-24T11:28:28.676Z] [INFO] GET /?_page=2&_limit=10&_perPage=10 - 304 - 252ms
-[2025-05-24T11:28:30.582Z] [INFO] GET /api/notes?_page=1&_limit=10&_perPage=10 - Started
-[2025-05-24T11:28:30.824Z] [INFO] GET /?_page=1&_limit=10&_perPage=10 - 304 - 242ms
-[2025-05-24T11:28:33.428Z] [INFO] GET /api/notes?_page=2&_limit=10&_perPage=10 - Started
-[2025-05-24T11:28:33.690Z] [INFO] GET /?_page=2&_limit=10&_perPage=10 - 304 - 262ms
-[2025-05-24T11:28:35.039Z] [INFO] GET /api/notes?_page=1&_limit=10&_perPage=10 - Started
-[2025-05-24T11:28:35.294Z] [INFO] GET /?_page=1&_limit=10&_perPage=10 - 304 - 255ms
-[2025-05-24T11:28:38.672Z] [INFO] GET /api/notes?_page=2&_limit=10&_perPage=10 - Started
-[2025-05-24T11:28:38.925Z] [INFO] GET /?_page=2&_limit=10&_perPage=10 - 304 - 253ms
-[2025-05-24T11:28:41.316Z] [INFO] GET /api/notes?_page=1&_limit=10&_perPage=10 - Started
-[2025-05-24T11:28:41.559Z] [INFO] GET /?_page=1&_limit=10&_perPage=10 - 304 - 243ms
-[2025-05-24T11:28:46.442Z] [INFO] GET /api/notes?_page=2&_limit=10&_perPage=10 - Started
-[2025-05-24T11:28:46.704Z] [INFO] GET /?_page=2&_limit=10&_perPage=10 - 304 - 262ms
-[2025-05-24T11:28:49.356Z] [INFO] GET /api/notes?_page=1&_limit=10&_perPage=10 - Started
-[2025-05-24T11:28:49.609Z] [INFO] GET /?_page=1&_limit=10&_perPage=10 - 304 - 253ms
-[2025-05-24T11:28:57.311Z] [INFO] POST /api/notes - Started
-[2025-05-24T11:28:57.496Z] [INFO] POST / - 201 - 185ms
-[2025-05-24T11:28:57.500Z] [INFO] GET /api/notes?_page=1&_limit=10&_perPage=10 - Started
-[2025-05-24T11:28:57.739Z] [INFO] GET /?_page=1&_limit=10&_perPage=10 - 200 - 239ms
-[2025-05-24T11:29:00.106Z] [INFO] GET /api/notes?_page=2&_limit=10&_perPage=10 - Started
-[2025-05-24T11:29:00.354Z] [INFO] GET /?_page=2&_limit=10&_perPage=10 - 200 - 248ms
-[2025-05-24T11:29:02.073Z] [INFO] GET /api/notes?_page=1&_limit=10&_perPage=10 - Started
-[2025-05-24T11:29:02.425Z] [INFO] GET /?_page=1&_limit=10&_perPage=10 - 304 - 352ms
-[2025-05-24T11:29:27.131Z] [INFO] GET /api/notes?_page=2&_limit=10&_perPage=10 - Started
-[2025-05-24T11:29:27.382Z] [INFO] GET /?_page=2&_limit=10&_perPage=10 - 304 - 251ms
-[2025-05-24T11:29:40.745Z] [INFO] GET /api/notes?_page=1&_limit=10&_perPage=10 - Started
-[2025-05-24T11:29:41.001Z] [INFO] GET /?_page=1&_limit=10&_perPage=10 - 304 - 256ms
-[2025-05-24T11:30:55.286Z] [INFO] GET /api/notes?_page=2&_limit=10&_perPage=10 - Started
-[2025-05-24T11:30:55.527Z] [INFO] GET /?_page=2&_limit=10&_perPage=10 - 304 - 241ms
-[2025-05-24T11:31:18.080Z] [INFO] POST /api/notes - Started
-[2025-05-24T11:31:18.220Z] [INFO] POST / - 201 - 140ms
-[2025-05-24T11:31:18.226Z] [INFO] GET /api/notes?_page=2&_limit=10&_perPage=10 - Started
-[2025-05-24T11:31:18.463Z] [INFO] GET /?_page=2&_limit=10&_perPage=10 - 200 - 237ms
-[2025-05-24T11:32:43.213Z] [INFO] GET /api/notes?_page=2&_limit=10&_perPage=10 - Started
-[2025-05-24T11:32:43.456Z] [INFO] GET /?_page=2&_limit=10&_perPage=10 - 304 - 243ms
-[2025-05-24T11:32:54.615Z] [INFO] GET /api/notes?_page=1&_limit=10&_perPage=10 - Started
-[2025-05-24T11:32:54.855Z] [INFO] GET /?_page=1&_limit=10&_perPage=10 - 200 - 240ms
-[2025-05-24T11:32:56.216Z] [INFO] GET /api/notes?_page=1&_limit=10&_perPage=10 - Started
-[2025-05-24T11:32:56.471Z] [INFO] GET /?_page=1&_limit=10&_perPage=10 - 304 - 255ms
-[2025-05-24T11:33:21.689Z] [INFO] GET /api/notes?_page=2&_limit=10&_perPage=10 - Started
-[2025-05-24T11:33:21.928Z] [INFO] GET /?_page=2&_limit=10&_perPage=10 - 304 - 239ms
-[2025-05-24T11:33:23.074Z] [INFO] GET /api/notes?_page=1&_limit=10&_perPage=10 - Started
-[2025-05-24T11:33:23.332Z] [INFO] GET /?_page=1&_limit=10&_perPage=10 - 304 - 258ms
-[2025-05-24T11:34:05.576Z] [INFO] GET /api/notes?_page=1&_limit=10&_perPage=10 - Started
-[2025-05-24T11:34:05.866Z] [INFO] GET /?_page=1&_limit=10&_perPage=10 - 304 - 290ms
-[2025-05-24T11:34:05.869Z] [INFO] GET /api/notes?_page=1&_limit=10&_perPage=10 - Started
-[2025-05-24T11:34:06.139Z] [INFO] GET /?_page=1&_limit=10&_perPage=10 - 304 - 270ms
-[2025-05-24T11:34:15.835Z] [INFO] GET /api/notes?_page=1&_limit=10&_perPage=10 - Started
-[2025-05-24T11:34:15.842Z] [INFO] GET /api/notes?_page=1&_limit=10&_perPage=10 - Started
-[2025-05-24T11:34:16.094Z] [INFO] GET /?_page=1&_limit=10&_perPage=10 - 200 - 259ms
-[2025-05-24T11:34:17.045Z] [INFO] GET /?_page=1&_limit=10&_perPage=10 - 200 - 1203ms
-[2025-05-24T11:34:23.392Z] [INFO] GET /api/notes?_page=1&_limit=10&_perPage=10 - Started
-[2025-05-24T11:34:23.644Z] [INFO] GET /?_page=1&_limit=10&_perPage=10 - 304 - 252ms
-[2025-05-24T11:34:23.698Z] [INFO] GET /favicon.ico - Started
-[2025-05-24T11:34:23.705Z] [INFO] GET /favicon.ico - 404 - 7ms
-[2025-05-24T11:34:36.261Z] [INFO] GET /api/notes?_page=2&_limit=10&_perPage=10 - Started
-[2025-05-24T11:34:36.518Z] [INFO] GET /?_page=2&_limit=10&_perPage=10 - 304 - 257ms
-[2025-05-24T11:34:41.568Z] [INFO] GET /api/notes?_page=2&_limit=10&_perPage=10 - Started
-[2025-05-24T11:34:41.812Z] [INFO] GET /?_page=2&_limit=10&_perPage=10 - 304 - 244ms
-[2025-05-24T11:35:03.621Z] [INFO] GET /api/notes?_page=1&_limit=10&_perPage=10 - Started
-[2025-05-24T11:35:03.874Z] [INFO] GET /?_page=1&_limit=10&_perPage=10 - 304 - 253ms
-[2025-05-24T11:36:48.330Z] [INFO] GET /api/notes?_page=1&_limit=10&_perPage=10 - Started
-[2025-05-24T11:36:48.617Z] [INFO] GET /?_page=1&_limit=10&_perPage=10 - 304 - 287ms
-[2025-05-24T11:36:48.622Z] [INFO] GET /api/notes?_page=1&_limit=10&_perPage=10 - Started
-[2025-05-24T11:36:48.961Z] [INFO] GET /?_page=1&_limit=10&_perPage=10 - 304 - 339ms
-[2025-05-24T11:38:20.184Z] [INFO] GET /api/notes?_page=1&_limit=10&_perPage=10 - Started
-[2025-05-24T11:38:20.192Z] [INFO] GET /api/notes?_page=1&_limit=10&_perPage=10 - Started
-[2025-05-24T11:38:20.439Z] [INFO] GET /?_page=1&_limit=10&_perPage=10 - 200 - 255ms
-[2025-05-24T11:38:21.616Z] [INFO] GET /?_page=1&_limit=10&_perPage=10 - 200 - 1424ms
-[2025-05-24T11:38:25.757Z] [INFO] GET /api/notes?_page=2&_limit=10&_perPage=10 - Started
-[2025-05-24T11:38:26.056Z] [INFO] GET /?_page=2&_limit=10&_perPage=10 - 304 - 299ms
-[2025-05-24T11:38:28.047Z] [INFO] GET /api/notes?_page=1&_limit=10&_perPage=10 - Started
-[2025-05-24T11:38:28.346Z] [INFO] GET /?_page=1&_limit=10&_perPage=10 - 304 - 299ms
-[2025-05-24T11:38:33.374Z] [INFO] GET /api/notes?_page=2&_limit=10&_perPage=10 - Started
-[2025-05-24T11:38:33.674Z] [INFO] GET /?_page=2&_limit=10&_perPage=10 - 304 - 300ms
-[2025-05-24T11:39:44.323Z] [INFO] GET /api/notes?_page=1&_limit=10&_perPage=10 - Started
-[2025-05-24T11:39:44.627Z] [INFO] GET /?_page=1&_limit=10&_perPage=10 - 304 - 304ms
-[2025-05-24T11:39:44.629Z] [INFO] GET /api/notes?_page=1&_limit=10&_perPage=10 - Started
-[2025-05-24T11:39:45.019Z] [INFO] GET /?_page=1&_limit=10&_perPage=10 - 304 - 390ms
-[2025-05-24T11:39:45.456Z] [INFO] GET /api/notes?_page=1&_limit=10&_perPage=10 - Started
-[2025-05-24T11:39:45.750Z] [INFO] GET /?_page=1&_limit=10&_perPage=10 - 304 - 294ms
-[2025-05-24T11:39:45.752Z] [INFO] GET /api/notes?_page=1&_limit=10&_perPage=10 - Started
-[2025-05-24T11:39:46.097Z] [INFO] GET /?_page=1&_limit=10&_perPage=10 - 304 - 345ms
-[2025-05-24T11:40:32.528Z] [INFO] GET /api/notes?_page=1&_limit=10&_perPage=10 - Started
-[2025-05-24T11:40:32.838Z] [INFO] GET /?_page=1&_limit=10&_perPage=10 - 304 - 310ms
-[2025-05-24T11:40:32.842Z] [INFO] GET /api/notes?_page=1&_limit=10&_perPage=10 - Started
-[2025-05-24T11:40:33.187Z] [INFO] GET /?_page=1&_limit=10&_perPage=10 - 304 - 345ms
-[2025-05-24T11:40:51.165Z] [INFO] GET /api/notes?_page=2&_limit=10&_perPage=10 - Started
-[2025-05-24T11:40:51.465Z] [INFO] GET /?_page=2&_limit=10&_perPage=10 - 304 - 300ms
-[2025-05-24T11:40:53.409Z] [INFO] GET /api/notes?_page=1&_limit=10&_perPage=10 - Started
-[2025-05-24T11:40:53.707Z] [INFO] GET /?_page=1&_limit=10&_perPage=10 - 304 - 298ms
-[2025-05-24T11:40:58.223Z] [INFO] GET /api/notes?_page=2&_limit=10&_perPage=10 - Started
-[2025-05-24T11:40:58.524Z] [INFO] GET /?_page=2&_limit=10&_perPage=10 - 304 - 301ms
-[2025-05-24T11:41:02.801Z] [INFO] GET /api/notes?_page=1&_limit=10&_perPage=10 - Started
-[2025-05-24T11:41:03.099Z] [INFO] GET /?_page=1&_limit=10&_perPage=10 - 304 - 298ms
-[2025-05-24T11:47:18.824Z] [INFO] GET /api/notes?_page=1&_limit=10&_perPage=10 - Started
-[2025-05-24T11:47:20.662Z] [INFO] GET /?_page=1&_limit=10&_perPage=10 - 304 - 1838ms
-[2025-05-24T11:47:20.673Z] [INFO] GET /api/notes?_page=1&_limit=10&_perPage=10 - Started
-[2025-05-24T11:47:20.914Z] [INFO] GET /?_page=1&_limit=10&_perPage=10 - 304 - 241ms
-[2025-05-24T11:47:24.765Z] [INFO] GET /api/notes?_page=1&_limit=10&_perPage=10 - Started
-[2025-05-24T11:47:25.026Z] [INFO] GET /?_page=1&_limit=10&_perPage=10 - 304 - 261ms
-[2025-05-24T11:47:25.030Z] [INFO] GET /api/notes?_page=1&_limit=10&_perPage=10 - Started
-[2025-05-24T11:47:25.314Z] [INFO] GET /?_page=1&_limit=10&_perPage=10 - 304 - 284ms
-[2025-05-24T11:47:27.486Z] [INFO] GET /api/notes?_page=2&_limit=10&_perPage=10 - Started
-[2025-05-24T11:47:27.744Z] [INFO] GET /?_page=2&_limit=10&_perPage=10 - 304 - 258ms
-[2025-05-24T11:51:05.919Z] [INFO] GET /api/notes?_page=1&_limit=10&_perPage=10 - Started
-[2025-05-24T11:51:06.192Z] [INFO] GET /?_page=1&_limit=10&_perPage=10 - 304 - 273ms
-[2025-05-24T11:51:22.619Z] [INFO] PUT /api/notes/6831ad53c1617887dcfdfb55 - Started
-[2025-05-24T11:51:22.776Z] [INFO] PUT /6831ad53c1617887dcfdfb55 - 200 - 156ms
-[2025-05-24T11:51:22.783Z] [INFO] GET /api/notes?_page=1&_limit=10&_perPage=10 - Started
-[2025-05-24T11:51:23.029Z] [INFO] GET /?_page=1&_limit=10&_perPage=10 - 304 - 246ms
-[2025-05-24T11:51:38.484Z] [INFO] PUT /api/notes/6831ae06c1617887dcfdfb7b - Started
-[2025-05-24T11:51:38.622Z] [INFO] PUT /6831ae06c1617887dcfdfb7b - 200 - 139ms
-[2025-05-24T11:51:38.630Z] [INFO] GET /api/notes?_page=1&_limit=10&_perPage=10 - Started
-[2025-05-24T11:51:38.875Z] [INFO] GET /?_page=1&_limit=10&_perPage=10 - 304 - 245ms
-[2025-05-24T11:51:51.960Z] [INFO] PUT /api/notes/6831ae06c1617887dcfdfb7b - Started
-[2025-05-24T11:51:52.088Z] [INFO] PUT /6831ae06c1617887dcfdfb7b - 200 - 128ms
-[2025-05-24T11:51:52.095Z] [INFO] GET /api/notes?_page=1&_limit=10&_perPage=10 - Started
-[2025-05-24T11:51:52.339Z] [INFO] GET /?_page=1&_limit=10&_perPage=10 - 200 - 244ms
-[2025-05-24T11:51:57.284Z] [INFO] PUT /api/notes/6831ae06c1617887dcfdfb7b - Started
-[2025-05-24T11:51:57.452Z] [INFO] PUT /6831ae06c1617887dcfdfb7b - 200 - 168ms
-[2025-05-24T11:51:57.460Z] [INFO] GET /api/notes?_page=1&_limit=10&_perPage=10 - Started
-[2025-05-24T11:51:57.709Z] [INFO] GET /?_page=1&_limit=10&_perPage=10 - 200 - 249ms
-[2025-05-24T12:34:30.689Z] [INFO] GET /api/notes?_page=1&_limit=10&_perPage=10 - Started
-[2025-05-24T12:34:31.156Z] [INFO] GET /?_page=1&_limit=10&_perPage=10 - 304 - 468ms
-[2025-05-24T12:34:31.168Z] [INFO] GET /api/notes?_page=1&_limit=10&_perPage=10 - Started
-[2025-05-24T12:34:31.456Z] [INFO] GET /?_page=1&_limit=10&_perPage=10 - 304 - 288ms
-[2025-05-24T12:34:31.461Z] [INFO] GET /api/notes?_page=1&_limit=10&_perPage=10 - Started
-[2025-05-24T12:34:31.757Z] [INFO] GET /?_page=1&_limit=10&_perPage=10 - 304 - 296ms
-[2025-05-24T12:34:31.767Z] [INFO] GET /api/notes?_page=1&_limit=10&_perPage=10 - Started
-[2025-05-24T12:34:32.040Z] [INFO] GET /?_page=1&_limit=10&_perPage=10 - 304 - 273ms
-[2025-05-24T12:34:37.544Z] [INFO] GET /api/notes?_page=2&_limit=10&_perPage=10 - Started
-[2025-05-24T12:34:37.821Z] [INFO] GET /?_page=2&_limit=10&_perPage=10 - 304 - 277ms
-[2025-05-24T12:34:39.386Z] [INFO] GET /api/notes?_page=1&_limit=10&_perPage=10 - Started
-[2025-05-24T12:34:39.650Z] [INFO] GET /?_page=1&_limit=10&_perPage=10 - 304 - 264ms
-[2025-05-24T12:34:43.741Z] [INFO] DELETE /api/notes/6831ae06c1617887dcfdfb7b - Started
-[2025-05-24T12:34:43.874Z] [INFO] DELETE /6831ae06c1617887dcfdfb7b - 204 - 133ms
-[2025-05-24T12:34:43.878Z] [INFO] GET /api/notes?_page=1&_limit=10&_perPage=10 - Started
-[2025-05-24T12:34:44.127Z] [INFO] GET /?_page=1&_limit=10&_perPage=10 - 200 - 249ms
-[2025-05-24T12:34:46.167Z] [INFO] GET /api/notes?_page=2&_limit=10&_perPage=10 - Started
-[2025-05-24T12:34:46.419Z] [INFO] GET /?_page=2&_limit=10&_perPage=10 - 200 - 252ms
-[2025-05-24T12:34:48.150Z] [INFO] GET /api/notes?_page=1&_limit=10&_perPage=10 - Started
-[2025-05-24T12:34:48.400Z] [INFO] GET /?_page=1&_limit=10&_perPage=10 - 304 - 250ms
+[2025-05-24T12:57:43.729Z] [INFO] 2025-05-24T12:57:43.717Z - GET /api/notes?_page=1&_limit=10&_perPage=10
+[2025-05-24T12:57:44.111Z] [INFO] 2025-05-24T12:57:43.717Z - GET /?_page=1&_limit=10&_perPage=10 - 304 - 394ms
+[2025-05-24T12:57:44.116Z] [INFO] 2025-05-24T12:57:44.116Z - GET /api/notes?_page=1&_limit=10&_perPage=10
+[2025-05-24T12:57:44.376Z] [INFO] 2025-05-24T12:57:44.116Z - GET /?_page=1&_limit=10&_perPage=10 - 304 - 260ms
+[2025-05-24T12:57:46.624Z] [INFO] 2025-05-24T12:57:46.624Z - GET /api/notes?_page=2&_limit=10&_perPage=10
+[2025-05-24T12:57:46.872Z] [INFO] 2025-05-24T12:57:46.624Z - GET /?_page=2&_limit=10&_perPage=10 - 200 - 248ms
+[2025-05-24T12:57:50.243Z] [INFO] 2025-05-24T12:57:50.243Z - GET /api/notes?_page=1&_limit=10&_perPage=10
+[2025-05-24T12:57:50.499Z] [INFO] 2025-05-24T12:57:50.243Z - GET /?_page=1&_limit=10&_perPage=10 - 304 - 256ms
+[2025-05-24T12:57:50.502Z] [INFO] 2025-05-24T12:57:50.502Z - GET /api/notes?_page=1&_limit=10&_perPage=10
+[2025-05-24T12:57:50.750Z] [INFO] 2025-05-24T12:57:50.502Z - GET /?_page=1&_limit=10&_perPage=10 - 304 - 248ms
+[2025-05-24T12:57:52.896Z] [INFO] 2025-05-24T12:57:52.896Z - GET /api/notes?_page=2&_limit=10&_perPage=10
+[2025-05-24T12:57:53.162Z] [INFO] 2025-05-24T12:57:52.896Z - GET /?_page=2&_limit=10&_perPage=10 - 304 - 266ms
+[2025-05-24T12:57:55.894Z] [INFO] 2025-05-24T12:57:55.894Z - GET /api/notes?_page=1&_limit=10&_perPage=10
+[2025-05-24T12:57:56.144Z] [INFO] 2025-05-24T12:57:55.894Z - GET /?_page=1&_limit=10&_perPage=10 - 304 - 250ms
+[2025-05-24T12:57:56.146Z] [INFO] 2025-05-24T12:57:56.146Z - GET /api/notes?_page=1&_limit=10&_perPage=10
+[2025-05-24T12:57:56.395Z] [INFO] 2025-05-24T12:57:56.146Z - GET /?_page=1&_limit=10&_perPage=10 - 304 - 249ms
+[2025-05-24T12:58:35.425Z] [INFO] 2025-05-24T12:58:35.417Z - GET /api/notes?_page=1&_limit=10&_perPage=10
+[2025-05-24T12:58:35.810Z] [INFO] 2025-05-24T12:58:35.417Z - GET /?_page=1&_limit=10&_perPage=10 - 304 - 393ms
+[2025-05-24T12:58:35.817Z] [INFO] 2025-05-24T12:58:35.817Z - GET /api/notes?_page=1&_limit=10&_perPage=10
+[2025-05-24T12:58:36.112Z] [INFO] 2025-05-24T12:58:35.817Z - GET /?_page=1&_limit=10&_perPage=10 - 304 - 295ms
+[2025-05-24T12:58:38.066Z] [INFO] 2025-05-24T12:58:38.066Z - GET /api/notes?_page=2&_limit=10&_perPage=10
+[2025-05-24T12:58:38.346Z] [INFO] 2025-05-24T12:58:38.066Z - GET /?_page=2&_limit=10&_perPage=10 - 200 - 280ms
+[2025-05-24T12:58:39.964Z] [INFO] 2025-05-24T12:58:39.964Z - GET /api/notes?_page=1&_limit=10&_perPage=10
+[2025-05-24T12:58:40.245Z] [INFO] 2025-05-24T12:58:39.964Z - GET /?_page=1&_limit=10&_perPage=10 - 304 - 281ms
+[2025-05-24T12:58:42.131Z] [INFO] 2025-05-24T12:58:42.131Z - GET /api/notes?_page=2&_limit=10&_perPage=10
+[2025-05-24T12:58:42.406Z] [INFO] 2025-05-24T12:58:42.131Z - GET /?_page=2&_limit=10&_perPage=10 - 304 - 275ms
+[2025-05-24T12:58:44.110Z] [INFO] 2025-05-24T12:58:44.110Z - GET /api/notes?_page=1&_limit=10&_perPage=10
+[2025-05-24T12:58:44.389Z] [INFO] 2025-05-24T12:58:44.110Z - GET /?_page=1&_limit=10&_perPage=10 - 304 - 279ms
+[2025-05-24T13:01:23.050Z] [INFO] 2025-05-24T13:01:23.043Z - GET /api/notes?_page=1&_limit=10&_perPage=10
+[2025-05-24T13:01:23.401Z] [INFO] 2025-05-24T13:01:23.043Z - GET /?_page=1&_limit=10&_perPage=10 - 304 - 358ms
+[2025-05-24T13:01:23.408Z] [INFO] 2025-05-24T13:01:23.408Z - GET /api/notes?_page=1&_limit=10&_perPage=10
+[2025-05-24T13:01:23.670Z] [INFO] 2025-05-24T13:01:23.408Z - GET /?_page=1&_limit=10&_perPage=10 - 304 - 262ms
+[2025-05-24T13:01:26.280Z] [INFO] 2025-05-24T13:01:26.280Z - GET /api/notes?_page=2&_limit=10&_perPage=10
+[2025-05-24T13:01:26.539Z] [INFO] 2025-05-24T13:01:26.280Z - GET /?_page=2&_limit=10&_perPage=10 - 304 - 259ms
+[2025-05-24T13:01:28.367Z] [INFO] 2025-05-24T13:01:28.367Z - GET /api/notes?_page=1&_limit=10&_perPage=10
+[2025-05-24T13:01:28.630Z] [INFO] 2025-05-24T13:01:28.367Z - GET /?_page=1&_limit=10&_perPage=10 - 304 - 263ms
+[2025-05-24T13:01:30.787Z] [INFO] 2025-05-24T13:01:30.787Z - GET /api/notes?_page=2&_limit=10&_perPage=10
+[2025-05-24T13:01:31.035Z] [INFO] 2025-05-24T13:01:30.787Z - GET /?_page=2&_limit=10&_perPage=10 - 304 - 248ms
+[2025-05-24T13:01:32.715Z] [INFO] 2025-05-24T13:01:32.714Z - GET /api/notes?_page=1&_limit=10&_perPage=10
+[2025-05-24T13:01:32.976Z] [INFO] 2025-05-24T13:01:32.714Z - GET /?_page=1&_limit=10&_perPage=10 - 304 - 262ms
+[2025-05-24T13:01:34.949Z] [INFO] 2025-05-24T13:01:34.949Z - GET /api/notes?_page=2&_limit=10&_perPage=10
+[2025-05-24T13:01:35.201Z] [INFO] 2025-05-24T13:01:34.949Z - GET /?_page=2&_limit=10&_perPage=10 - 304 - 252ms
+[2025-05-24T13:01:38.027Z] [INFO] 2025-05-24T13:01:38.027Z - DELETE /api/notes/6830a997085d55308e3f780a
+[2025-05-24T13:01:38.159Z] [INFO] 2025-05-24T13:01:38.027Z - DELETE /6830a997085d55308e3f780a - 204 - 132ms
+[2025-05-24T13:01:38.164Z] [INFO] 2025-05-24T13:01:38.164Z - GET /api/notes?_page=2&_limit=10&_perPage=10
+[2025-05-24T13:01:38.413Z] [INFO] 2025-05-24T13:01:38.164Z - GET /?_page=2&_limit=10&_perPage=10 - 200 - 249ms
+[2025-05-24T13:01:40.153Z] [INFO] 2025-05-24T13:01:40.153Z - GET /api/notes?_page=1&_limit=10&_perPage=10
+[2025-05-24T13:01:40.401Z] [INFO] 2025-05-24T13:01:40.153Z - GET /?_page=1&_limit=10&_perPage=10 - 304 - 248ms
+[2025-05-24T13:01:46.743Z] [INFO] 2025-05-24T13:01:46.743Z - PUT /api/notes/6831c1cc282a54e3c3f5e815 - Body: {"title":"newNote 15:55","content":"mikiart2","author":{"name":"miki","email":"miki@gmail.com"}}
+[2025-05-24T13:01:46.882Z] [INFO] 2025-05-24T13:01:46.743Z - PUT /6831c1cc282a54e3c3f5e815 - 200 - 139ms
+[2025-05-24T13:01:46.887Z] [INFO] 2025-05-24T13:01:46.887Z - GET /api/notes?_page=1&_limit=10&_perPage=10
+[2025-05-24T13:01:47.149Z] [INFO] 2025-05-24T13:01:46.887Z - GET /?_page=1&_limit=10&_perPage=10 - 200 - 262ms
+[2025-05-24T13:02:13.977Z] [INFO] 2025-05-24T13:02:13.977Z - POST /api/notes - Body: {"title":"testing new note","content":"testing adding new note after adding errorhandler middleware","author":{"name":"miki","email":"mikiart@gmail.com"}}
+[2025-05-24T13:02:14.125Z] [INFO] 2025-05-24T13:02:13.977Z - POST / - 201 - 148ms
+[2025-05-24T13:02:14.131Z] [INFO] 2025-05-24T13:02:14.131Z - GET /api/notes?_page=1&_limit=10&_perPage=10
+[2025-05-24T13:02:14.386Z] [INFO] 2025-05-24T13:02:14.131Z - GET /?_page=1&_limit=10&_perPage=10 - 200 - 255ms
+[2025-05-24T13:02:19.961Z] [INFO] 2025-05-24T13:02:19.961Z - GET /api/notes?_page=2&_limit=10&_perPage=10
+[2025-05-24T13:02:20.211Z] [INFO] 2025-05-24T13:02:19.961Z - GET /?_page=2&_limit=10&_perPage=10 - 200 - 250ms
+[2025-05-24T13:03:21.223Z] [INFO] 2025-05-24T13:03:21.222Z - GET /api/notes?_page=1&_limit=10&_perPage=10
+[2025-05-24T13:03:21.476Z] [INFO] 2025-05-24T13:03:21.222Z - GET /?_page=1&_limit=10&_perPage=10 - 304 - 254ms
+[2025-05-24T13:03:21.478Z] [INFO] 2025-05-24T13:03:21.478Z - GET /api/notes?_page=1&_limit=10&_perPage=10
+[2025-05-24T13:03:21.718Z] [INFO] 2025-05-24T13:03:21.478Z - GET /?_page=1&_limit=10&_perPage=10 - 304 - 240ms
+[2025-05-24T13:03:23.804Z] [INFO] 2025-05-24T13:03:23.804Z - GET /api/notes?_page=2&_limit=10&_perPage=10
+[2025-05-24T13:03:24.040Z] [INFO] 2025-05-24T13:03:23.804Z - GET /?_page=2&_limit=10&_perPage=10 - 304 - 236ms
+[2025-05-24T13:03:25.503Z] [INFO] 2025-05-24T13:03:25.503Z - GET /api/notes?_page=1&_limit=10&_perPage=10
+[2025-05-24T13:03:25.745Z] [INFO] 2025-05-24T13:03:25.503Z - GET /?_page=1&_limit=10&_perPage=10 - 304 - 242ms
+[2025-05-24T13:04:01.284Z] [INFO] 2025-05-24T13:04:01.274Z - GET /api/notes?_page=2&_limit=10&_perPage=10
+[2025-05-24T13:04:01.663Z] [INFO] 2025-05-24T13:04:01.274Z - GET /?_page=2&_limit=10&_perPage=10 - 304 - 389ms
+[2025-05-24T13:04:05.035Z] [INFO] 2025-05-24T13:04:05.035Z - DELETE /api/notes/6831ad10c1617887dcfdfb35
+[2025-05-24T13:04:05.185Z] [INFO] 2025-05-24T13:04:05.035Z - DELETE /6831ad10c1617887dcfdfb35 - 204 - 149ms
+[2025-05-24T13:04:05.194Z] [INFO] 2025-05-24T13:04:05.194Z - GET /api/notes?_page=2&_limit=10&_perPage=10
+[2025-05-24T13:04:05.462Z] [INFO] 2025-05-24T13:04:05.194Z - GET /?_page=2&_limit=10&_perPage=10 - 200 - 268ms
+[2025-05-24T13:04:07.061Z] [INFO] 2025-05-24T13:04:07.061Z - GET /api/notes?_page=1&_limit=10&_perPage=10
+[2025-05-24T13:04:07.325Z] [INFO] 2025-05-24T13:04:07.061Z - GET /?_page=1&_limit=10&_perPage=10 - 304 - 264ms
+[2025-05-24T13:05:07.866Z] [INFO] 2025-05-24T13:05:07.864Z - GET /api/notes?_page=1&_limit=10&_perPage=10
+[2025-05-24T13:05:08.124Z] [INFO] 2025-05-24T13:05:07.864Z - GET /?_page=1&_limit=10&_perPage=10 - 304 - 260ms
+[2025-05-24T13:05:08.126Z] [INFO] 2025-05-24T13:05:08.126Z - GET /api/notes?_page=1&_limit=10&_perPage=10
+[2025-05-24T13:05:08.361Z] [INFO] 2025-05-24T13:05:08.126Z - GET /?_page=1&_limit=10&_perPage=10 - 304 - 235ms
+[2025-05-24T13:05:10.699Z] [INFO] 2025-05-24T13:05:10.699Z - GET /api/notes?_page=2&_limit=10&_perPage=10
+[2025-05-24T13:05:10.938Z] [INFO] 2025-05-24T13:05:10.699Z - GET /?_page=2&_limit=10&_perPage=10 - 304 - 239ms
+[2025-05-24T13:05:12.819Z] [INFO] 2025-05-24T13:05:12.819Z - GET /api/notes?_page=1&_limit=10&_perPage=10
+[2025-05-24T13:05:13.060Z] [INFO] 2025-05-24T13:05:12.819Z - GET /?_page=1&_limit=10&_perPage=10 - 304 - 241ms
+[2025-05-24T13:05:28.176Z] [INFO] 2025-05-24T13:05:28.176Z - GET /health
+[2025-05-24T13:05:28.179Z] [INFO] 2025-05-24T13:05:28.176Z - GET / - 200 - 3ms
+[2025-05-24T13:05:28.249Z] [INFO] 2025-05-24T13:05:28.249Z - GET /favicon.ico
+[2025-05-24T13:05:28.253Z] [INFO] 2025-05-24T13:05:28.249Z - GET /favicon.ico - 404 - 4ms
+[2025-05-24T13:06:53.229Z] [INFO] 2025-05-24T13:06:53.226Z - GET /api/notes?_page=1&_limit=10&_perPage=10
+[2025-05-24T13:06:53.545Z] [INFO] 2025-05-24T13:06:53.226Z - GET /?_page=1&_limit=10&_perPage=10 - 304 - 319ms
+[2025-05-24T13:06:53.558Z] [INFO] 2025-05-24T13:06:53.558Z - GET /api/notes?_page=1&_limit=10&_perPage=10
+[2025-05-24T13:06:53.825Z] [INFO] 2025-05-24T13:06:53.558Z - GET /?_page=1&_limit=10&_perPage=10 - 304 - 267ms
+[2025-05-24T13:06:56.179Z] [INFO] 2025-05-24T13:06:56.179Z - GET /api/notes?_page=2&_limit=10&_perPage=10
+[2025-05-24T13:06:56.535Z] [INFO] 2025-05-24T13:06:56.179Z - GET /?_page=2&_limit=10&_perPage=10 - 304 - 356ms
+[2025-05-24T13:07:00.265Z] [INFO] 2025-05-24T13:07:00.265Z - GET /api/notes?_page=1&_limit=10&_perPage=10
+[2025-05-24T13:07:00.510Z] [INFO] 2025-05-24T13:07:00.265Z - GET /?_page=1&_limit=10&_perPage=10 - 304 - 245ms
+[2025-05-24T13:07:05.340Z] [INFO] 2025-05-24T13:07:05.340Z - PUT /api/notes/6831c355b69b45f10c21d719 - Body: {"title":"testing new note","content":"testing adding new note after adding errorhandler middleware2","author":{"name":"miki","email":"mikiart@gmail.com"}}
+[2025-05-24T13:07:05.474Z] [INFO] 2025-05-24T13:07:05.340Z - PUT /6831c355b69b45f10c21d719 - 200 - 134ms
+[2025-05-24T13:07:05.478Z] [INFO] 2025-05-24T13:07:05.478Z - GET /api/notes?_page=1&_limit=10&_perPage=10
+[2025-05-24T13:07:05.721Z] [INFO] 2025-05-24T13:07:05.478Z - GET /?_page=1&_limit=10&_perPage=10 - 200 - 243ms
+[2025-05-24T13:08:06.863Z] [INFO] 2025-05-24T13:08:06.863Z - GET /api/notes?_page=1&_limit=10&_perPage=10
+[2025-05-24T13:08:07.122Z] [INFO] 2025-05-24T13:08:06.863Z - GET /?_page=1&_limit=10&_perPage=10 - 304 - 259ms
+[2025-05-24T13:08:07.125Z] [INFO] 2025-05-24T13:08:07.125Z - GET /api/notes?_page=1&_limit=10&_perPage=10
+[2025-05-24T13:08:07.374Z] [INFO] 2025-05-24T13:08:07.125Z - GET /?_page=1&_limit=10&_perPage=10 - 304 - 249ms
+[2025-05-24T13:08:10.531Z] [INFO] 2025-05-24T13:08:10.531Z - GET /api/notes?_page=2&_limit=10&_perPage=10
+[2025-05-24T13:08:10.777Z] [INFO] 2025-05-24T13:08:10.531Z - GET /?_page=2&_limit=10&_perPage=10 - 304 - 246ms
+[2025-05-24T13:08:23.215Z] [INFO] 2025-05-24T13:08:23.215Z - PUT /api/notes/6831ad19c1617887dcfdfb39 - Body: {"title":"asdasd","content":"asdasdasd","author":{"name":"miki","email":"newAutherEmail@gmail.com"}}
+[2025-05-24T13:08:23.345Z] [INFO] 2025-05-24T13:08:23.215Z - PUT /6831ad19c1617887dcfdfb39 - 200 - 130ms
+[2025-05-24T13:08:23.350Z] [INFO] 2025-05-24T13:08:23.350Z - GET /api/notes?_page=2&_limit=10&_perPage=10
+[2025-05-24T13:08:23.598Z] [INFO] 2025-05-24T13:08:23.350Z - GET /?_page=2&_limit=10&_perPage=10 - 200 - 248ms
+[2025-05-24T13:08:27.665Z] [INFO] 2025-05-24T13:08:27.665Z - GET /api/notes?_page=1&_limit=10&_perPage=10
+[2025-05-24T13:08:27.906Z] [INFO] 2025-05-24T13:08:27.665Z - GET /?_page=1&_limit=10&_perPage=10 - 304 - 241ms
+[2025-05-24T13:45:12.158Z] [INFO] 2025-05-24T13:45:12.125Z - GET /api/notes?_page=1&_limit=10&_perPage=10
+[2025-05-24T13:45:12.802Z] [INFO] 2025-05-24T13:45:12.125Z - GET /?_page=1&_limit=10&_perPage=10 - 304 - 677ms
+[2025-05-24T13:45:12.821Z] [INFO] 2025-05-24T13:45:12.821Z - GET /api/notes?_page=1&_limit=10&_perPage=10
+[2025-05-24T13:45:13.152Z] [INFO] 2025-05-24T13:45:12.821Z - GET /?_page=1&_limit=10&_perPage=10 - 304 - 331ms
+[2025-05-24T13:50:40.123Z] [INFO] 2025-05-24T13:50:40.118Z - POST /api/notes - Body: {"text":"Test note for CRUD operations"}
+[2025-05-24T13:50:40.131Z] [INFO] 2025-05-24T13:50:40.118Z - POST / - 400 - 13ms
+[2025-05-24T13:50:40.154Z] [INFO] 2025-05-24T13:50:40.154Z - GET /api/notes/undefined
+[2025-05-24T13:50:40.163Z] [ERROR] Error: Cast to ObjectId failed for value "undefined" (type string) at path "_id" for model "Note"
+[2025-05-24T13:50:40.166Z] [INFO] 2025-05-24T13:50:40.154Z - GET /api/notes/undefined - 400 - 12ms
+[2025-05-24T13:50:40.186Z] [INFO] 2025-05-24T13:50:40.186Z - PUT /api/notes/undefined - Body: {"text":"Updated test note"}
+[2025-05-24T13:50:40.189Z] [INFO] 2025-05-24T13:50:40.186Z - PUT /undefined - 400 - 3ms
+[2025-05-24T13:50:40.204Z] [INFO] 2025-05-24T13:50:40.204Z - DELETE /api/notes/undefined
+[2025-05-24T13:50:40.210Z] [ERROR] Error: Cast to ObjectId failed for value "undefined" (type string) at path "_id" for model "Note"
+[2025-05-24T13:50:40.212Z] [INFO] 2025-05-24T13:50:40.204Z - DELETE /api/notes/undefined - 400 - 8ms
+[2025-05-24T13:52:58.944Z] [INFO] 2025-05-24T13:52:58.943Z - POST /api/notes - Body: {"title":"Test Note","content":"Test note for CRUD operations"}
+[2025-05-24T13:52:59.083Z] [INFO] 2025-05-24T13:52:58.943Z - POST / - 201 - 140ms
+[2025-05-24T13:52:59.100Z] [INFO] 2025-05-24T13:52:59.100Z - GET /api/notes/undefined
+[2025-05-24T13:52:59.104Z] [ERROR] Error: Cast to ObjectId failed for value "undefined" (type string) at path "_id" for model "Note"
+[2025-05-24T13:52:59.106Z] [INFO] 2025-05-24T13:52:59.100Z - GET /api/notes/undefined - 400 - 6ms
+[2025-05-24T13:52:59.115Z] [INFO] 2025-05-24T13:52:59.115Z - PUT /api/notes/undefined - Body: {"title":"Updated Test Note","content":"Updated test note content"}
+[2025-05-24T13:52:59.119Z] [ERROR] Error: Cast to ObjectId failed for value "undefined" (type string) at path "_id" for model "Note"
+[2025-05-24T13:52:59.120Z] [INFO] 2025-05-24T13:52:59.115Z - PUT /api/notes/undefined - 400 - 5ms
+[2025-05-24T13:52:59.127Z] [INFO] 2025-05-24T13:52:59.127Z - DELETE /api/notes/undefined
+[2025-05-24T13:52:59.129Z] [ERROR] Error: Cast to ObjectId failed for value "undefined" (type string) at path "_id" for model "Note"
+[2025-05-24T13:52:59.130Z] [INFO] 2025-05-24T13:52:59.127Z - DELETE /api/notes/undefined - 400 - 3ms
+[2025-05-24T14:05:03.832Z] [INFO] 2025-05-24T14:05:03.817Z - GET /api/notes?_page=1&_limit=10&_perPage=10
+[2025-05-24T14:05:04.253Z] [INFO] 2025-05-24T14:05:03.817Z - GET /?_page=1&_limit=10&_perPage=10 - 200 - 436ms
+[2025-05-24T14:05:04.262Z] [INFO] 2025-05-24T14:05:04.262Z - GET /api/notes?_page=1&_limit=10&_perPage=10
+[2025-05-24T14:05:04.558Z] [INFO] 2025-05-24T14:05:04.262Z - GET /?_page=1&_limit=10&_perPage=10 - 304 - 296ms
+[2025-05-24T14:05:21.670Z] [INFO] 2025-05-24T14:05:21.670Z - GET /api/notes?_page=1&_limit=10&_perPage=10
+[2025-05-24T14:05:22.018Z] [INFO] 2025-05-24T14:05:21.670Z - GET /?_page=1&_limit=10&_perPage=10 - 304 - 348ms
+[2025-05-24T14:05:22.030Z] [INFO] 2025-05-24T14:05:22.030Z - GET /api/notes?_page=1&_limit=10&_perPage=10
+[2025-05-24T14:05:22.341Z] [INFO] 2025-05-24T14:05:22.030Z - GET /?_page=1&_limit=10&_perPage=10 - 304 - 311ms
+[2025-05-24T14:05:22.350Z] [INFO] 2025-05-24T14:05:22.350Z - GET /api/notes?_page=1&_limit=10&_perPage=10
+[2025-05-24T14:05:22.667Z] [INFO] 2025-05-24T14:05:22.350Z - GET /?_page=1&_limit=10&_perPage=10 - 304 - 317ms
+[2025-05-24T14:05:22.676Z] [INFO] 2025-05-24T14:05:22.676Z - GET /api/notes?_page=1&_limit=10&_perPage=10
+[2025-05-24T14:05:23.001Z] [INFO] 2025-05-24T14:05:22.676Z - GET /?_page=1&_limit=10&_perPage=10 - 304 - 325ms
+[2025-05-24T14:05:51.139Z] [INFO] 2025-05-24T14:05:51.139Z - POST /api/notes - Body: {"title":"miki","content":"testing adding a new note","author":{"name":"miki art","email":"miki@gmail.com"}}
+[2025-05-24T14:05:51.294Z] [INFO] 2025-05-24T14:05:51.139Z - POST / - 201 - 155ms
+[2025-05-24T14:05:51.299Z] [INFO] 2025-05-24T14:05:51.299Z - GET /api/notes?_page=1&_limit=10&_perPage=10
+[2025-05-24T14:05:51.581Z] [INFO] 2025-05-24T14:05:51.299Z - GET /?_page=1&_limit=10&_perPage=10 - 200 - 282ms
+[2025-05-24T14:05:53.574Z] [INFO] 2025-05-24T14:05:53.574Z - GET /api/notes?_page=1&_limit=10&_perPage=10
+[2025-05-24T14:05:53.851Z] [INFO] 2025-05-24T14:05:53.574Z - GET /?_page=1&_limit=10&_perPage=10 - 304 - 277ms
+[2025-05-24T14:05:53.852Z] [INFO] 2025-05-24T14:05:53.852Z - GET /api/notes?_page=1&_limit=10&_perPage=10
+[2025-05-24T14:05:54.133Z] [INFO] 2025-05-24T14:05:53.852Z - GET /?_page=1&_limit=10&_perPage=10 - 304 - 281ms
+[2025-05-24T14:09:37.412Z] [INFO] 2025-05-24T14:09:37.394Z - GET /api/notes?_page=1&_limit=10&_perPage=10
+[2025-05-24T14:09:37.893Z] [INFO] 2025-05-24T14:09:37.394Z - GET /?_page=1&_limit=10&_perPage=10 - 200 - 499ms
+[2025-05-24T14:09:37.937Z] [INFO] 2025-05-24T14:09:37.936Z - GET /api/notes?_page=1&_limit=10&_perPage=10
+[2025-05-24T14:09:38.281Z] [INFO] 2025-05-24T14:09:37.936Z - GET /?_page=1&_limit=10&_perPage=10 - 304 - 345ms
+[2025-05-24T14:11:44.197Z] [INFO] 2025-05-24T14:11:44.196Z - GET /api/notes?_page=1&_limit=10&_perPage=10
+[2025-05-24T14:11:44.488Z] [INFO] 2025-05-24T14:11:44.196Z - GET /?_page=1&_limit=10&_perPage=10 - 304 - 292ms
+[2025-05-24T14:11:44.498Z] [INFO] 2025-05-24T14:11:44.498Z - GET /api/notes?_page=1&_limit=10&_perPage=10
+[2025-05-24T14:11:44.765Z] [INFO] 2025-05-24T14:11:44.498Z - GET /?_page=1&_limit=10&_perPage=10 - 304 - 267ms
+[2025-05-24T14:11:54.993Z] [INFO] 2025-05-24T14:11:54.993Z - POST /api/notes - Body: {"title":"miki","content":"mote testing 1","author":{"name":"miki","email":"miki@gmail.com"}}
+[2025-05-24T14:11:55.145Z] [INFO] 2025-05-24T14:11:54.993Z - POST / - 201 - 152ms
+[2025-05-24T14:11:55.149Z] [INFO] 2025-05-24T14:11:55.149Z - GET /api/notes?_page=1&_limit=10&_perPage=10
+[2025-05-24T14:11:55.401Z] [INFO] 2025-05-24T14:11:55.149Z - GET /?_page=1&_limit=10&_perPage=10 - 200 - 252ms
+[2025-05-24T14:11:57.325Z] [INFO] 2025-05-24T14:11:57.325Z - GET /api/notes?_page=1&_limit=10&_perPage=10
+[2025-05-24T14:11:57.570Z] [INFO] 2025-05-24T14:11:57.325Z - GET /?_page=1&_limit=10&_perPage=10 - 304 - 245ms
+[2025-05-24T14:11:57.572Z] [INFO] 2025-05-24T14:11:57.572Z - GET /api/notes?_page=1&_limit=10&_perPage=10
+[2025-05-24T14:11:57.820Z] [INFO] 2025-05-24T14:11:57.572Z - GET /?_page=1&_limit=10&_perPage=10 - 304 - 248ms
+[2025-05-24T14:13:54.648Z] [INFO] 2025-05-24T14:13:54.648Z - POST /api/notes - Body: {"title":"miki","content":"testing adding notes","author":{"name":"miki art","email":"miki@gmail.com"}}
+[2025-05-24T14:13:54.807Z] [INFO] 2025-05-24T14:13:54.648Z - POST / - 201 - 159ms
+[2025-05-24T14:13:54.814Z] [INFO] 2025-05-24T14:13:54.814Z - GET /api/notes?_page=1&_limit=10&_perPage=10
+[2025-05-24T14:13:55.077Z] [INFO] 2025-05-24T14:13:54.814Z - GET /?_page=1&_limit=10&_perPage=10 - 200 - 263ms
+[2025-05-24T14:13:56.823Z] [INFO] 2025-05-24T14:13:56.823Z - GET /api/notes?_page=1&_limit=10&_perPage=10
+[2025-05-24T14:13:57.062Z] [INFO] 2025-05-24T14:13:56.823Z - GET /?_page=1&_limit=10&_perPage=10 - 304 - 239ms
+[2025-05-24T14:13:57.065Z] [INFO] 2025-05-24T14:13:57.065Z - GET /api/notes?_page=1&_limit=10&_perPage=10
+[2025-05-24T14:13:57.301Z] [INFO] 2025-05-24T14:13:57.065Z - GET /?_page=1&_limit=10&_perPage=10 - 304 - 236ms
+[2025-05-24T14:20:02.472Z] [INFO] 2025-05-24T14:20:02.458Z - GET /api/notes?_page=1&_limit=10&_perPage=10
+[2025-05-24T14:20:03.017Z] [INFO] 2025-05-24T14:20:02.458Z - GET /?_page=1&_limit=10&_perPage=10 - 304 - 559ms
+[2025-05-24T14:20:03.030Z] [INFO] 2025-05-24T14:20:03.030Z - GET /api/notes?_page=1&_limit=10&_perPage=10
+[2025-05-24T14:20:03.320Z] [INFO] 2025-05-24T14:20:03.030Z - GET /?_page=1&_limit=10&_perPage=10 - 304 - 290ms
+[2025-05-24T14:20:12.213Z] [INFO] 2025-05-24T14:20:12.213Z - PUT /api/notes/6831d422b1e3b066744205cb - Body: {"title":"miki","content":"testing adding notes2","author":{"name":"miki art","email":"miki@gmail.com"}}
+[2025-05-24T14:20:12.409Z] [INFO] 2025-05-24T14:20:12.213Z - PUT /6831d422b1e3b066744205cb - 200 - 196ms
+[2025-05-24T14:20:12.430Z] [INFO] 2025-05-24T14:20:12.430Z - GET /api/notes?_page=1&_limit=10&_perPage=10
+[2025-05-24T14:20:12.708Z] [INFO] 2025-05-24T14:20:12.430Z - GET /?_page=1&_limit=10&_perPage=10 - 200 - 278ms
+[2025-05-24T14:20:28.621Z] [INFO] 2025-05-24T14:20:28.621Z - POST /api/notes - Body: {"title":"miki2","content":"testing adding a new note","author":{"name":"miki","email":"mikiart195@gmail.com"}}
+[2025-05-24T14:20:28.763Z] [INFO] 2025-05-24T14:20:28.621Z - POST / - 201 - 142ms
+[2025-05-24T14:20:28.767Z] [INFO] 2025-05-24T14:20:28.767Z - GET /api/notes?_page=1&_limit=10&_perPage=10
+[2025-05-24T14:20:29.014Z] [INFO] 2025-05-24T14:20:28.767Z - GET /?_page=1&_limit=10&_perPage=10 - 200 - 247ms
+[2025-05-24T14:20:30.869Z] [INFO] 2025-05-24T14:20:30.869Z - GET /api/notes?_page=1&_limit=10&_perPage=10
+[2025-05-24T14:20:31.112Z] [INFO] 2025-05-24T14:20:30.869Z - GET /?_page=1&_limit=10&_perPage=10 - 304 - 243ms
+[2025-05-24T14:20:31.113Z] [INFO] 2025-05-24T14:20:31.113Z - GET /api/notes?_page=1&_limit=10&_perPage=10
+[2025-05-24T14:20:31.360Z] [INFO] 2025-05-24T14:20:31.113Z - GET /?_page=1&_limit=10&_perPage=10 - 304 - 247ms
+[2025-05-24T14:25:04.447Z] [INFO] 2025-05-24T14:25:04.447Z - GET /api/notes?_page=1&_limit=10&_perPage=10
+[2025-05-24T14:25:04.723Z] [INFO] 2025-05-24T14:25:04.447Z - GET /?_page=1&_limit=10&_perPage=10 - 304 - 276ms
+[2025-05-24T14:25:04.731Z] [INFO] 2025-05-24T14:25:04.731Z - GET /api/notes?_page=1&_limit=10&_perPage=10
+[2025-05-24T14:25:05.014Z] [INFO] 2025-05-24T14:25:04.731Z - GET /?_page=1&_limit=10&_perPage=10 - 304 - 283ms
+[2025-05-24T14:25:10.285Z] [INFO] 2025-05-24T14:25:10.285Z - PUT /api/notes/6831d5ac6de67258cc55a946 - Body: {"title":"miki3","content":"testing adding a new note2","author":{"name":"miki","email":"mikiart195@gmail.com"}}
+[2025-05-24T14:25:10.418Z] [INFO] 2025-05-24T14:25:10.285Z - PUT /6831d5ac6de67258cc55a946 - 200 - 133ms
+[2025-05-24T14:25:10.425Z] [INFO] 2025-05-24T14:25:10.425Z - GET /api/notes?_page=1&_limit=10&_perPage=10
+[2025-05-24T14:25:10.677Z] [INFO] 2025-05-24T14:25:10.425Z - GET /?_page=1&_limit=10&_perPage=10 - 200 - 252ms
+[2025-05-24T14:25:23.007Z] [INFO] 2025-05-24T14:25:23.007Z - POST /api/notes - Body: {"title":"adding new note 3","content":"this is but a note","author":null}
+[2025-05-24T14:25:23.133Z] [INFO] 2025-05-24T14:25:23.007Z - POST / - 201 - 126ms
+[2025-05-24T14:25:23.137Z] [INFO] 2025-05-24T14:25:23.137Z - GET /api/notes?_page=1&_limit=10&_perPage=10
+[2025-05-24T14:25:23.384Z] [INFO] 2025-05-24T14:25:23.137Z - GET /?_page=1&_limit=10&_perPage=10 - 200 - 247ms
+[2025-05-24T14:25:26.462Z] [INFO] 2025-05-24T14:25:26.462Z - GET /api/notes?_page=1&_limit=10&_perPage=10
+[2025-05-24T14:25:26.703Z] [INFO] 2025-05-24T14:25:26.462Z - GET /?_page=1&_limit=10&_perPage=10 - 304 - 241ms
+[2025-05-24T14:25:26.705Z] [INFO] 2025-05-24T14:25:26.705Z - GET /api/notes?_page=1&_limit=10&_perPage=10
+[2025-05-24T14:25:26.951Z] [INFO] 2025-05-24T14:25:26.705Z - GET /?_page=1&_limit=10&_perPage=10 - 304 - 246ms
+[2025-05-24T14:26:01.918Z] [INFO] 2025-05-24T14:26:01.918Z - GET /api/notes?_page=1&_limit=10&_perPage=10
+[2025-05-24T14:26:02.251Z] [INFO] 2025-05-24T14:26:01.918Z - GET /?_page=1&_limit=10&_perPage=10 - 304 - 333ms
+[2025-05-24T14:26:02.260Z] [INFO] 2025-05-24T14:26:02.259Z - GET /api/notes?_page=1&_limit=10&_perPage=10
+[2025-05-24T14:26:02.572Z] [INFO] 2025-05-24T14:26:02.259Z - GET /?_page=1&_limit=10&_perPage=10 - 304 - 313ms
+[2025-05-24T14:26:03.900Z] [INFO] 2025-05-24T14:26:03.900Z - GET /api/notes?_page=1&_limit=10&_perPage=10
+[2025-05-24T14:26:04.175Z] [INFO] 2025-05-24T14:26:03.900Z - GET /?_page=1&_limit=10&_perPage=10 - 304 - 275ms
+[2025-05-24T14:26:04.181Z] [INFO] 2025-05-24T14:26:04.181Z - GET /api/notes?_page=1&_limit=10&_perPage=10
+[2025-05-24T14:26:04.449Z] [INFO] 2025-05-24T14:26:04.181Z - GET /?_page=1&_limit=10&_perPage=10 - 304 - 268ms
+[2025-05-24T14:28:02.250Z] [INFO] 2025-05-24T14:28:02.250Z - GET /api/notes?_page=1&_limit=10&_perPage=10
+[2025-05-24T14:28:02.529Z] [INFO] 2025-05-24T14:28:02.250Z - GET /?_page=1&_limit=10&_perPage=10 - 304 - 279ms
+[2025-05-24T14:28:02.565Z] [INFO] 2025-05-24T14:28:02.565Z - GET /api/notes?_page=1&_limit=10&_perPage=10
+[2025-05-24T14:28:02.845Z] [INFO] 2025-05-24T14:28:02.565Z - GET /?_page=1&_limit=10&_perPage=10 - 304 - 280ms
+[2025-05-24T14:28:22.382Z] [INFO] 2025-05-24T14:28:22.382Z - GET /api/notes?_page=1&_limit=10&_perPage=10
+[2025-05-24T14:28:22.626Z] [INFO] 2025-05-24T14:28:22.382Z - GET /?_page=1&_limit=10&_perPage=10 - 304 - 244ms
+[2025-05-24T14:28:22.628Z] [INFO] 2025-05-24T14:28:22.628Z - GET /api/notes?_page=1&_limit=10&_perPage=10
+[2025-05-24T14:28:22.869Z] [INFO] 2025-05-24T14:28:22.628Z - GET /?_page=1&_limit=10&_perPage=10 - 304 - 241ms
+[2025-05-24T14:28:51.409Z] [INFO] 2025-05-24T14:28:51.409Z - GET /api/notes?_page=1&_limit=10&_perPage=10
+[2025-05-24T14:28:51.669Z] [INFO] 2025-05-24T14:28:51.409Z - GET /?_page=1&_limit=10&_perPage=10 - 304 - 260ms
+[2025-05-24T14:29:09.268Z] [INFO] 2025-05-24T14:29:09.268Z - GET /api/notes?_page=1&_limit=10&_perPage=10
+[2025-05-24T14:29:09.534Z] [INFO] 2025-05-24T14:29:09.268Z - GET /?_page=1&_limit=10&_perPage=10 - 304 - 266ms
+[2025-05-24T14:29:09.542Z] [INFO] 2025-05-24T14:29:09.542Z - GET /api/notes?_page=1&_limit=10&_perPage=10
+[2025-05-24T14:29:09.808Z] [INFO] 2025-05-24T14:29:09.542Z - GET /?_page=1&_limit=10&_perPage=10 - 304 - 266ms
+[2025-05-24T14:29:17.354Z] [INFO] 2025-05-24T14:29:17.354Z - PUT /api/notes/6831d422b1e3b066744205cb - Body: {"title":"miki","content":"testing adding notes2","author":{"name":"miki art","email":"miki@gmail.com"}}
+[2025-05-24T14:29:17.477Z] [INFO] 2025-05-24T14:29:17.354Z - PUT /6831d422b1e3b066744205cb - 200 - 123ms
+[2025-05-24T14:29:17.481Z] [INFO] 2025-05-24T14:29:17.481Z - GET /api/notes?_page=1&_limit=10&_perPage=10
+[2025-05-24T14:29:17.728Z] [INFO] 2025-05-24T14:29:17.481Z - GET /?_page=1&_limit=10&_perPage=10 - 304 - 247ms
+[2025-05-24T14:29:28.333Z] [INFO] 2025-05-24T14:29:28.333Z - PUT /api/notes/6831d422b1e3b066744205cb - Body: {"title":"miki","content":"testing adding notes2","author":{"name":"miki art","email":"miki@gmail.com"}}
+[2025-05-24T14:29:28.456Z] [INFO] 2025-05-24T14:29:28.333Z - PUT /6831d422b1e3b066744205cb - 200 - 123ms
+[2025-05-24T14:29:28.460Z] [INFO] 2025-05-24T14:29:28.460Z - GET /api/notes?_page=1&_limit=10&_perPage=10
+[2025-05-24T14:29:28.708Z] [INFO] 2025-05-24T14:29:28.460Z - GET /?_page=1&_limit=10&_perPage=10 - 304 - 248ms
+[2025-05-24T14:29:34.993Z] [INFO] 2025-05-24T14:29:34.993Z - PUT /api/notes/6831d422b1e3b066744205cb - Body: {"title":"miki","content":"testing adding notes","author":{"name":"miki art","email":"miki@gmail.com"}}
+[2025-05-24T14:29:35.116Z] [INFO] 2025-05-24T14:29:34.993Z - PUT /6831d422b1e3b066744205cb - 200 - 123ms
+[2025-05-24T14:29:35.120Z] [INFO] 2025-05-24T14:29:35.120Z - GET /api/notes?_page=1&_limit=10&_perPage=10
+[2025-05-24T14:29:35.361Z] [INFO] 2025-05-24T14:29:35.120Z - GET /?_page=1&_limit=10&_perPage=10 - 200 - 241ms
+[2025-05-24T14:31:40.601Z] [INFO] 2025-05-24T14:31:40.601Z - DELETE /api/notes/6831d422b1e3b066744205cb
+[2025-05-24T14:31:40.752Z] [INFO] 2025-05-24T14:31:40.601Z - DELETE /6831d422b1e3b066744205cb - 204 - 151ms
+[2025-05-24T14:31:40.757Z] [INFO] 2025-05-24T14:31:40.757Z - GET /api/notes?_page=1&_limit=10&_perPage=10
+[2025-05-24T14:31:41.045Z] [INFO] 2025-05-24T14:31:40.757Z - GET /?_page=1&_limit=10&_perPage=10 - 200 - 288ms
+[2025-05-24T14:32:21.686Z] [INFO] 2025-05-24T14:32:21.686Z - POST /api/notes - Body: {"title":"miki","content":"new note by me","author":null}
+[2025-05-24T14:32:21.835Z] [INFO] 2025-05-24T14:32:21.686Z - POST / - 201 - 149ms
+[2025-05-24T14:32:21.841Z] [INFO] 2025-05-24T14:32:21.841Z - GET /api/notes?_page=1&_limit=10&_perPage=10
+[2025-05-24T14:32:22.132Z] [INFO] 2025-05-24T14:32:21.841Z - GET /?_page=1&_limit=10&_perPage=10 - 200 - 291ms
+[2025-05-24T14:33:49.981Z] [INFO] 2025-05-24T14:33:49.981Z - DELETE /api/notes/6831d8756de67258cc55a97f
+[2025-05-24T14:33:50.154Z] [INFO] 2025-05-24T14:33:49.981Z - DELETE /6831d8756de67258cc55a97f - 204 - 173ms
+[2025-05-24T14:33:50.212Z] [INFO] 2025-05-24T14:33:50.212Z - GET /api/notes?_page=1&_limit=10&_perPage=10
+[2025-05-24T14:33:50.538Z] [INFO] 2025-05-24T14:33:50.212Z - GET /?_page=1&_limit=10&_perPage=10 - 200 - 326ms

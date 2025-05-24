@@ -48,6 +48,7 @@ export const NoteForm: React.FC<NoteFormProps> = ({ note, onClose }) => {
             <input
               type="text"
               id="title"
+              name={note ? `text_input-${note.id}` : 'text_input_new_note'}
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               required
@@ -85,8 +86,19 @@ export const NoteForm: React.FC<NoteFormProps> = ({ note, onClose }) => {
           </div>
 
           <div className="form-actions">
-            <button type="submit">{note ? 'Update' : 'Create'}</button>
-            <button type="button" onClick={onClose}>Cancel</button>
+            <button 
+              type="submit"
+              data-testid={note ? `text_input_save-${note.id}` : 'text_input_save_new_note'}
+            >
+              {note ? 'Update' : 'Create'}
+            </button>
+            <button 
+              type="button" 
+              onClick={onClose}
+              data-testid={note ? `text_input_cancel-${note.id}` : 'text_input_cancel_new_note'}
+            >
+              Cancel
+            </button>
           </div>
         </form>
       </div>

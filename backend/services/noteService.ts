@@ -1,4 +1,5 @@
-import Note, { INote } from '../models/note';
+import { Model } from 'mongoose';
+import { INote } from '../models/note';
 
 export interface PaginationParams {
   page: number;
@@ -12,12 +13,19 @@ export interface NoteServiceResponse<T> {
 }
 
 export class NoteService {
+  private noteModel: Model<INote>;
+
+  constructor(noteModel?: Model<INote>) {
+    // If no model is provided, use the default model
+    this.noteModel = noteModel || require('../models/note').default;
+  }
+
   // Get all notes with pagination
   async getAllNotes({ page, limit, perPage }: PaginationParams): Promise<NoteServiceResponse<INote[]>> {
     const skip = (page - 1) * limit;
-    const total = await Note.countDocuments({});
+    const total = await this.noteModel.countDocuments({});
     
-    const notes = await Note.find({})
+    const notes = await this.noteModel.find({})
       .skip(skip)
       .limit(limit)
       .sort({ _id: -1 });
@@ -30,34 +38,34 @@ export class NoteService {
 
   // Get a single note by ID
   async getNoteById(id: string): Promise<INote | null> {
-    return Note.findById(id);
+    return this.noteModel.findById(id);
   }
 
   // Create a new note
   async createNote(noteData: Partial<INote>): Promise<INote> {
-    const note = new Note(noteData);
+    const note = new this.noteModel(noteData);
     return note.save();
   }
 
   // Update an existing note
   async updateNote(id: string, noteData: Partial<INote>): Promise<INote | null> {
-    return Note.findByIdAndUpdate(id, noteData, { new: true });
+    return this.noteModel.findByIdAndUpdate(id, noteData, { new: true });
   }
 
   // Delete a note
   async deleteNote(id: string): Promise<INote | null> {
-    return Note.findByIdAndDelete(id);
+    return this.noteModel.findByIdAndDelete(id);
   }
 
   // Get note by index
   async getNoteByIndex(index: number): Promise<INote | null> {
-    const notes = await Note.find({}).sort({ _id: -1 });
+    const notes = await this.noteModel.find({}).sort({ _id: -1 });
     return notes[index] || null;
   }
 
   // Update note by index
   async updateNoteByIndex(index: number, noteData: Partial<INote>): Promise<INote | null> {
-    const notes = await Note.find({}).sort({ _id: -1 });
+    const notes = await this.noteModel.find({}).sort({ _id: -1 });
     const note = notes[index];
     if (!note) return null;
     return this.updateNote(note.id, noteData);
@@ -65,7 +73,7 @@ export class NoteService {
 
   // Delete note by index
   async deleteNoteByIndex(index: number): Promise<INote | null> {
-    const notes = await Note.find({}).sort({ _id: -1 });
+    const notes = await this.noteModel.find({}).sort({ _id: -1 });
     const note = notes[index];
     if (!note) return null;
     return this.deleteNote(note.id);

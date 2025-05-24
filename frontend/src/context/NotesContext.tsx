@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import axios from 'axios';
+import { useNotification } from './NotificationContext';
 
 interface Author {
   name: string;
@@ -34,6 +35,7 @@ interface NotesContextType {
 const NotesContext = createContext<NotesContextType | undefined>(undefined);
 
 export const NotesProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const { showNotification } = useNotification();
   const [notes, setNotes] = useState<Note[]>([]);
   const [size, setSize] = useState(0);
   const [currentPage, setCurrentPage] = useState(1);
@@ -88,6 +90,7 @@ export const NotesProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       generatePageNumbers(page, pageCount);
     } catch (error) {
       console.error('Error fetching notes:', error);
+      showNotification('Failed to fetch notes', 'error');
     } finally {
       setIsLoading(false);
     }
@@ -97,10 +100,11 @@ export const NotesProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     try {
       setIsLoading(true);
       await axios.post<Note>('http://localhost:3001/api/notes', note);
-      // Refresh the current page to show the new note
+      showNotification('Note created successfully', 'success');
       await fetchNotes(currentPage, limit, perPage);
     } catch (error) {
       console.error('Error creating note:', error);
+      showNotification('Failed to create note', 'error');
       throw error;
     } finally {
       setIsLoading(false);
@@ -111,10 +115,11 @@ export const NotesProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     try {
       setIsLoading(true);
       await axios.put<Note>(`http://localhost:3001/api/notes/${id}`, note);
-      // Refresh the current page to show the updated note
+      showNotification('Note updated successfully', 'success');
       await fetchNotes(currentPage, limit, perPage);
     } catch (error) {
       console.error('Error updating note:', error);
+      showNotification('Failed to update note', 'error');
       throw error;
     } finally {
       setIsLoading(false);
@@ -125,10 +130,11 @@ export const NotesProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     try {
       setIsLoading(true);
       await axios.delete(`http://localhost:3001/api/notes/${id}`);
-      // Refresh the current page to show the updated list
+      showNotification('Note deleted successfully', 'success');
       await fetchNotes(currentPage, limit, perPage);
     } catch (error) {
       console.error('Error deleting note:', error);
+      showNotification('Failed to delete note', 'error');
       throw error;
     } finally {
       setIsLoading(false);

@@ -30,3 +30,5 @@ package-lock.json
 ./backend/.env
 ./backend/logs.txt
 
+assignment_checklist.txt
+

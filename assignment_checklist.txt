@@ -2,8 +2,8 @@ Assignment Completion Checklist
 =============================
 
 1. Backend Requirements:
-   - [ ] Ensure MongoDB connection is properly configured in `backend/config/`
-   - [ ] Verify all required REST endpoints are implemented:
+   - [X] Ensure MongoDB connection is properly configured in `backend/config/`
+   - [X] Verify all required REST endpoints are implemented:
      - GET `/notes` (with pagination and X-Total-Count header)
      - GET `/notes/:id`
      - POST `/notes`
@@ -12,20 +12,20 @@ Assignment Completion Checklist
      - GET `/notes/by-index/:i`
      - PUT `/notes/by-index/:i`
      - DELETE `/notes/by-index/:i`
-   - [ ] Implement logging middleware that writes to `log.txt` with timestamp, method, route, and body
-   - [ ] Ensure notes are sorted by MongoDB `_id` (newest first)
-   - [ ] Implement proper error handling middleware
-   - [ ] Add health check endpoint (`/health`)
-   - [ ] Complete the 4 Jest tests in `backend/tests/crud.test.ts`
+   - [X] Implement logging middleware that writes to `log.txt` with timestamp, method, route, and body
+   - [X] Ensure notes are sorted by MongoDB `_id` (newest first)
+   - [X] Implement proper error handling middleware
+   - [X] Add health check endpoint (`/health`)
+   - [X] Complete the 4 Jest tests in `backend/tests/crud.test.ts`
 
 2. Frontend Requirements:
-   - [ ] Verify all components have proper data-testid attributes:
+   - [X] Verify all components have proper data-testid attributes:
      - Edit button: `data-testid="edit-<note_id>"`
      - Delete button: `name="delete-<note_id>"`
      - Text input: `name="text_input-<note_id>"`
      - Save button: `data-testid="text_input_save-<note_id>"`
      - Cancel button: `data-testid="text_input_cancel-<note_id>"`
-   - [ ] Add new note functionality:
+   - [X] Add new note functionality:
      - Button: `name="add_new_note"`
      - Input: `name="text_input_new_note"`
      - Save button: `name="text_input_save_new_note"`

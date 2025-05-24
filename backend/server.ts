@@ -1,11 +1,12 @@
 import app from './expressApp';
-import { connectDB } from './config/database';
+import { connectToDatabase } from './models/note';
 import { config } from './config/config';
 
-// Connect to MongoDB
-connectDB();
+const startServer = async () => {
+  await connectToDatabase();
+  app.listen(config.port, () => {
+    console.log(`Server is running in ${process.env.NODE_ENV} mode on port ${config.port}`);
+  });
+};
 
-// Start the server
-app.listen(config.port, () => {
-  console.log(`Server is running in ${config.nodeEnv} mode on port ${config.port}`);
-});
+startServer();
