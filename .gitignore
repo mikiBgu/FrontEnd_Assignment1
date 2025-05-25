@@ -39,3 +39,5 @@ frontend/.env
 assignment_checklist.txt
 backend/logs.txt
 backend/log.txt
+
+/presubmission_tests
