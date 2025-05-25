@@ -1,6 +1,11 @@
-import { test, expect } from '@playwright/test';
+import { test, expect, request } from '@playwright/test';
 
 test.describe('Notes Application Frontend Tests', () => {
+  test.beforeAll(async () => {
+    const response = await request.newContext();
+    await response.get(`${'http://localhost:3000'}${'/health'}`);
+    await response.dispose();
+  })
   test.beforeEach(async ({ page }) => {
     // Navigate to the app before each test
     await page.goto('/');
@@ -11,6 +16,7 @@ test.describe('Notes Application Frontend Tests', () => {
       localStorage.clear();
     });
   });
+  
 
   test('should create, edit, delete a note and test pagination', async ({ page }) => {
     // Step 1: Create a new note
