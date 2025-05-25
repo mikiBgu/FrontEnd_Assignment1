@@ -1,6 +1,6 @@
 import React from 'react';
-import { NotesProvider } from './context/NotesContext';
-import { NotificationProvider } from './context/NotificationContext';
+import { NotesProvider } from './contexts/NotesContext';
+import { NotificationProvider } from './contexts/NotificationContext';
 import { NotesList } from './components/NotesList';
 import { Pagination } from './components/Pagination';
 import { Notification } from './components/Notification';

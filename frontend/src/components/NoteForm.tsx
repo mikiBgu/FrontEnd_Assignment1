@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { useNotes } from '../context/NotesContext';
+import { useNotes } from '../contexts/NotesContext';
 
 interface NoteFormProps {
   note?: {

@@ -1,5 +1,5 @@
 import React from 'react';
-import { useNotes } from '../context/NotesContext';
+import { useNotes } from '../contexts/NotesContext';
 
 export const Pagination: React.FC = () => {
   const {

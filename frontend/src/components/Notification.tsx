@@ -1,5 +1,5 @@
 import React from 'react';
-import { useNotification } from '../context/NotificationContext';
+import { useNotification } from '../contexts/NotificationContext';
 
 export const Notification: React.FC = () => {
   const { notification, hideNotification } = useNotification();
