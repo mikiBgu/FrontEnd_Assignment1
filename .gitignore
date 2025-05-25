@@ -41,3 +41,5 @@ backend/logs.txt
 backend/log.txt
 
 /presubmission_tests
+/frontend/playwright-report
+/frontend/test-results
