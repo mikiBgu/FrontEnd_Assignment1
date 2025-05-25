@@ -2,8 +2,11 @@ import { test, expect, request } from '@playwright/test';
 
 test.describe('Notes Application Frontend Tests', () => {
   test.beforeAll(async () => {
-    const response = await request.newContext();
-    await response.get(`${'http://localhost:3000'}${'/health'}`);
+    const context = await request.newContext();
+    const response = await context.get(`${'http://localhost:3000'}${'/health'}`);
+    if (response.ok()){
+      console.log("Passed health check!")
+    }
     await response.dispose();
   })
   test.beforeEach(async ({ page }) => {
