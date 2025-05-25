@@ -1,14 +1,51 @@
 import { test, expect, request } from '@playwright/test';
 
 test.describe('Notes Application Frontend Tests', () => {
+  // test.beforeAll(async () => {
+  //   const context = await request.newContext();
+  //   const response = await context.get(`${'http://localhost:3001'}${'/health'}`);
+  //   if (response.ok()){
+  //     console.log("Passed health check!")
+  //   }
+  //   await response.dispose();
+  // })
   test.beforeAll(async () => {
     const context = await request.newContext();
-    const response = await context.get(`${'http://localhost:3000'}${'/health'}`);
-    if (response.ok()){
-      console.log("Passed health check!")
+    const baseUrl = 'http://localhost:3001';
+    const healthEndpoint = '/health';
+    const maxRetries = 30;
+    const retryDelay = 2000; // 2 seconds
+    
+    console.log('Waiting for server to be ready...');
+    
+    for (let attempt = 1; attempt <= maxRetries; attempt++) {
+      try {
+        const response = await context.get(`${baseUrl}${healthEndpoint}`);
+        
+        if (response.ok()) {
+          console.log(`Server is ready! Health check passed on attempt ${attempt}`);
+          await response.dispose();
+          await context.dispose();
+          return;
+        }
+        
+        console.log(`Health check failed on attempt ${attempt}. Status: ${response.status()}`);
+        await response.dispose();
+        
+      } catch (error) {
+        console.log(`Health check attempt ${attempt} failed with error: ${error.message}`);
+      }
+      
+      if (attempt < maxRetries) {
+        console.log(`Waiting ${retryDelay}ms before retry...`);
+        await new Promise(resolve => setTimeout(resolve, retryDelay));
+      }
     }
-    await response.dispose();
-  })
+    
+    await context.dispose();
+    throw new Error(`Server health check failed after ${maxRetries} attempts. Make sure the server is running on ${baseUrl}`);
+  });
+  
   test.beforeEach(async ({ page }) => {
     // Navigate to the app before each test
     await page.goto('/');
