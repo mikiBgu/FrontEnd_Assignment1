@@ -27,6 +27,7 @@ export const config = {
   // Security Configuration
   security: {
     corsOrigin: process.env.CORS_ORIGIN || '*',
+    jwtSecret: process.env.JWT_SECRET || 'your-super-secret-jwt-key-change-this-in-production',
   },
 } as const;
 

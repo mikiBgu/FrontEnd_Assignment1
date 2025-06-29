@@ -1,22 +1,53 @@
 import React from 'react';
+import { AuthProvider } from './contexts/AuthContext';
 import { NotesProvider } from './contexts/NotesContext';
 import { NotificationProvider } from './contexts/NotificationContext';
+import { Navigation } from './components/Navigation';
 import { NotesList } from './components/NotesList';
 import { Pagination } from './components/Pagination';
 import { Notification } from './components/Notification';
+import { Login } from './components/Login';
+import { Register } from './components/Register';
+import { ProtectedRoute } from './components/ProtectedRoute';
 import './style.css';
 
 function App() {
+  // Simple routing based on window.location.pathname
+  const path = window.location.pathname;
+
+  const renderContent = () => {
+    switch (path) {
+      case '/login':
+        return <Login />;
+      case '/register':
+        return <Register />;
+      case '/':
+      default:
+        return (
+          <ProtectedRoute>
+            <div className="notes-container">
+              <Notification />
+              <NotesList />
+              <Pagination />
+            </div>
+          </ProtectedRoute>
+        );
+    }
+  };
+
   return (
-    <NotificationProvider>
-      <NotesProvider>
-        <div className="notes-container">
-          <Notification />
-          <NotesList />
-          <Pagination />
-        </div>
-      </NotesProvider>
-    </NotificationProvider>
+    <AuthProvider>
+      <NotificationProvider>
+        <NotesProvider>
+          <div className="app">
+            <Navigation />
+            <main className="main-content">
+              {renderContent()}
+            </main>
+          </div>
+        </NotesProvider>
+      </NotificationProvider>
+    </AuthProvider>
   );
 }
 

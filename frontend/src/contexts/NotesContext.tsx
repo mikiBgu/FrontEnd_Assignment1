@@ -1,6 +1,7 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import axios from 'axios';
 import { useNotification } from './NotificationContext';
+import { useAuth } from './AuthContext';
 import { initializeApiConfig, getApiEndpoint } from '../config';
 
 interface Author {
@@ -13,6 +14,7 @@ interface Note {
   title: string;
   author: Author | null;
   content: string;
+  user?: string; // Add user field for ownership
 }
 
 interface NotesContextType {
@@ -37,6 +39,7 @@ const NotesContext = createContext<NotesContextType | undefined>(undefined);
 
 export const NotesProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const { showNotification } = useNotification();
+  const { token } = useAuth();
   const [notes, setNotes] = useState<Note[]>([]);
   const [size, setSize] = useState(0);
   const [currentPage, setCurrentPage] = useState(1);
@@ -46,6 +49,19 @@ export const NotesProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
   const limit = 10;
   const perPage = 10;
+
+  // Create axios instance with auth headers
+  const createAuthHeaders = () => {
+    const headers: Record<string, string> = {
+      'Content-Type': 'application/json',
+    };
+    
+    if (token) {
+      headers['Authorization'] = `Bearer ${token}`;
+    }
+    
+    return headers;
+  };
 
   const generatePageNumbers = (currentPage: number, totalPages: number) => {
     if (totalPages <= 5) {
@@ -79,7 +95,8 @@ export const NotesProvider: React.FC<{ children: React.ReactNode }> = ({ childre
           _page: page,
           _limit: limit,
           _perPage: perPage
-        }
+        },
+        headers: createAuthHeaders()
       });
       
       setNotes(response.data);
@@ -100,7 +117,9 @@ export const NotesProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const createNote = async (note: Omit<Note, 'id'>) => {
     try {
       setIsLoading(true);
-      await axios.post<Note>(getApiEndpoint('notes'), note);
+      await axios.post<Note>(getApiEndpoint('notes'), note, {
+        headers: createAuthHeaders()
+      });
       showNotification('Note created successfully', 'success');
       await fetchNotes(currentPage, limit, perPage);
     } catch (error) {
@@ -115,7 +134,9 @@ export const NotesProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const updateNote = async (id: string, note: Partial<Note>) => {
     try {
       setIsLoading(true);
-      await axios.put<Note>(getApiEndpoint(`notes/${id}`), note);
+      await axios.put<Note>(getApiEndpoint(`notes/${id}`), note, {
+        headers: createAuthHeaders()
+      });
       showNotification('Note updated successfully', 'success');
       await fetchNotes(currentPage, limit, perPage);
     } catch (error) {
@@ -130,7 +151,9 @@ export const NotesProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const deleteNote = async (id: string) => {
     try {
       setIsLoading(true);
-      await axios.delete(getApiEndpoint(`notes/${id}`));
+      await axios.delete(getApiEndpoint(`notes/${id}`), {
+        headers: createAuthHeaders()
+      });
       showNotification('Note deleted successfully', 'success');
       // Fetch notes for the current page
       const response = await axios.get<Note[]>(getApiEndpoint('notes'), {
@@ -138,7 +161,8 @@ export const NotesProvider: React.FC<{ children: React.ReactNode }> = ({ childre
           _page: currentPage,
           _limit: limit,
           _perPage: perPage
-        }
+        },
+        headers: createAuthHeaders()
       });
       const updatedNotes = response.data;
       const totalNotes = parseInt(response.headers['x-total-count'] || '0', 10);
@@ -165,7 +189,7 @@ export const NotesProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     initializeApiConfig().then(() => {
       fetchNotes(currentPage, limit, perPage);
     });
-  }, [currentPage]);
+  }, [currentPage, token]); // Re-fetch when token changes
 
   const getPrevPage = (currentPage: number) =>
     currentPage > 1 ? currentPage - 1 : currentPage;

@@ -1,10 +1,12 @@
 import React, { useState } from 'react';
 import { useNotes } from '../contexts/NotesContext';
+import { useAuth } from '../contexts/AuthContext';
 import { NoteForm } from './NoteForm';
 import { ConfirmationDialog } from './ConfirmationDialog';
 
 export const NotesList: React.FC = () => {
   const { notes, size, isLoading, deleteNote } = useNotes();
+  const { user } = useAuth();
   const [editingNote, setEditingNote] = useState<typeof notes[0] | null>(null);
   const [isCreating, setIsCreating] = useState(false);
   const [noteToDelete, setNoteToDelete] = useState<typeof notes[0] | null>(null);
@@ -22,17 +24,24 @@ export const NotesList: React.FC = () => {
     }
   };
 
+  // Check if current user owns the note
+  const isNoteOwner = (note: typeof notes[0]) => {
+    return user && note.user === user.id;
+  };
+
   return (
     <>
       <div className="notes-header">
         <h1>All Notes</h1>
         <div className="notes-actions">
-          <button 
-            data-testid="add_new_note" 
-            onClick={() => setIsCreating(true)}
-          >
-            Create New Note
-          </button>
+          {user && (
+            <button 
+              data-testid="add_new_note" 
+              onClick={() => setIsCreating(true)}
+            >
+              Create New Note
+            </button>
+          )}
         </div>
       </div>
 
@@ -40,20 +49,22 @@ export const NotesList: React.FC = () => {
         <div className="note" key={note.id} data-testid={`note-${note.id}`}>
           <div className="note-header">
             <h3>{note.title}</h3>
-            <div className="note-actions">
-              <button 
-                data-testid={`edit-${note.id}`} 
-                onClick={() => setEditingNote(note)}
-              >
-                Edit
-              </button>
-              <button 
-                data-testid={`delete-${note.id}`} 
-                onClick={() => setNoteToDelete(note)}
-              >
-                Delete
-              </button>
-            </div>
+            {user && isNoteOwner(note) && (
+              <div className="note-actions">
+                <button 
+                  data-testid={`edit-${note.id}`} 
+                  onClick={() => setEditingNote(note)}
+                >
+                  Edit
+                </button>
+                <button 
+                  data-testid={`delete-${note.id}`} 
+                  onClick={() => setNoteToDelete(note)}
+                >
+                  Delete
+                </button>
+              </div>
+            )}
           </div>
           {note.author && <small>By {note.author.name}</small>}<br />
           <p>{note.content}</p>

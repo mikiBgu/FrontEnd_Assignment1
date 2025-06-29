@@ -7,11 +7,13 @@ mongoose.set('strictQuery', false);
 
 export interface INote extends Document {
   title: string;
+  content: string;
   author: {
     name: string;
     email: string;
   } | null;
-  content: string;
+  user: mongoose.Types.ObjectId | null;
+  isOwnedBy(userId: string): boolean;
 }
 
 const noteSchema = new Schema<INote>({
@@ -20,8 +22,18 @@ const noteSchema = new Schema<INote>({
     name: String,
     email: String
   },
-  content: String
+  content: String,
+  user: {
+    type: Schema.Types.ObjectId,
+    ref: 'User',
+    required: false
+  }
 });
+
+// Method to check if note is owned by a specific user
+noteSchema.methods.isOwnedBy = function(userId: string): boolean {
+  return this.user && this.user.toString() === userId;
+};
 
 noteSchema.set('toJSON', {
   transform: (document, returnedObject) => {
