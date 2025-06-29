@@ -85,6 +85,8 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
         setUser(data.user);
         setToken(data.token);
         localStorage.setItem('token', data.token);
+        // Redirect to home page after successful login
+        window.location.href = '/';
       } else {
         setError(data.error || 'Login failed');
       }
@@ -111,9 +113,11 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
       const data = await response.json();
 
       if (response.ok) {
-        setUser(data.user);
-        setToken(data.token);
-        localStorage.setItem('token', data.token);
+        // Don't automatically log in the user after registration
+        // Just redirect to home page (user will see login/register buttons)
+        setError(null);
+        // Redirect to home page
+        window.location.href = '/';
       } else {
         setError(data.error || 'Registration failed');
       }

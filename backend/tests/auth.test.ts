@@ -13,8 +13,8 @@ beforeAll(async () => {
 });
 
 afterAll(async () => {
-  await mongoServer.stop();
   await mongoose.disconnect();
+  await mongoServer.stop();
 });
 
 beforeEach(async () => {
@@ -23,7 +23,7 @@ beforeEach(async () => {
 
 describe('User Authentication', () => {
   describe('POST /api/users/register', () => {
-    it('should register a new user successfully', async () => {
+    it('should register a new user successfully without logging in', async () => {
       const userData = {
         name: 'John Doe',
         email: 'john@example.com',
@@ -38,7 +38,7 @@ describe('User Authentication', () => {
 
       expect(response.body).toHaveProperty('message', 'User registered successfully');
       expect(response.body).toHaveProperty('user');
-      expect(response.body).toHaveProperty('token');
+      expect(response.body).not.toHaveProperty('token'); // No token should be returned
       expect(response.body.user).toHaveProperty('name', userData.name);
       expect(response.body.user).toHaveProperty('email', userData.email);
       expect(response.body.user).toHaveProperty('username', userData.username);
@@ -179,11 +179,20 @@ describe('User Authentication', () => {
         password: 'password123'
       };
 
-      const registerResponse = await request(app)
+      // Register user first
+      await request(app)
         .post('/api/users/register')
         .send(userData);
 
-      token = registerResponse.body.token;
+      // Then login to get token
+      const loginResponse = await request(app)
+        .post('/api/users/login')
+        .send({
+          username: 'johndoe',
+          password: 'password123'
+        });
+
+      token = loginResponse.body.token;
     });
 
     it('should get current user with valid token', async () => {

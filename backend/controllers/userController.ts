@@ -29,9 +29,7 @@ export const registerUser = async (req: Request, res: Response) => {
 
     await user.save();
 
-    // Generate token
-    const token = user.generateAuthToken();
-
+    // Don't generate token - user should log in separately
     res.status(201).json({
       message: 'User registered successfully',
       user: {
@@ -39,8 +37,7 @@ export const registerUser = async (req: Request, res: Response) => {
         name: user.name,
         email: user.email,
         username: user.username
-      },
-      token
+      }
     });
   } catch (error) {
     console.error('Registration error:', error);
