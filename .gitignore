@@ -44,4 +44,7 @@ backend/log.txt
 /frontend/playwright-report
 /frontend/test-results
 
+presubmission.sh
+tmp_submission_check/
+
 checklist.md
