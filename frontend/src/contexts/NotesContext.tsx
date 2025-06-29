@@ -17,6 +17,12 @@ interface Note {
   user?: string; // Add user field for ownership
 }
 
+interface CachedPage {
+  notes: Note[];
+  total: number;
+  timestamp: number;
+}
+
 interface NotesContextType {
   notes: Note[];
   size: number;
@@ -24,6 +30,7 @@ interface NotesContextType {
   lastPage: number;
   pageNumberButtons: number[];
   isLoading: boolean;
+  isBackgroundLoading: boolean;
   setCurrentPage: (page: number) => void;
   handlePrevPage: () => void;
   handleNextPage: () => void;
@@ -46,11 +53,17 @@ export const NotesProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const [lastPage, setLastPage] = useState(0);
   const [pageNumberButtons, setPageNumberButtons] = useState<number[]>([]);
   const [isLoading, setIsLoading] = useState(true);
+  
+  // Cache for storing pre-fetched pages
+  const [pageCache, setPageCache] = useState<Map<number, CachedPage>>(new Map());
+  const [isBackgroundLoading, setIsBackgroundLoading] = useState(false);
 
   const limit = 10;
   const perPage = 10;
+  const cacheSize = 5; // Number of pages to cache
+  const cacheExpiry = 5 * 60 * 1000; // 5 minutes in milliseconds
 
-  // Create axios instance with auth headers
+  // Create axios instance with auth headers (only for write operations)
   const createAuthHeaders = () => {
     const headers: Record<string, string> = {
       'Content-Type': 'application/json',
@@ -87,31 +100,197 @@ export const NotesProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     }
   };
 
-  const fetchNotes = async (page: number, limit: number, perPage: number) => {
-    try {
-      setIsLoading(true);
+  // Check if a page is cached and not expired
+  const isPageCached = (page: number): boolean => {
+    const cached = pageCache.get(page);
+    if (!cached) return false;
+    
+    const now = Date.now();
+    const isValid = (now - cached.timestamp) < cacheExpiry;
+    
+    if (isValid) {
+      console.log(`Page ${page} is cached (age: ${Math.round((now - cached.timestamp) / 1000)}s)`);
+    } else {
+      console.log(`Page ${page} cache expired (age: ${Math.round((now - cached.timestamp) / 1000)}s)`);
+    }
+    
+    return isValid;
+  };
+
+  // Get cached page data
+  const getCachedPage = (page: number): CachedPage | null => {
+    if (!isPageCached(page)) return null;
+    return pageCache.get(page) || null;
+  };
+
+  // Fetch a single page
+  const fetchPage = async (page: number): Promise<CachedPage> => {
+    console.log(`Fetching page ${page} from API`);
       const response = await axios.get<Note[]>(getApiEndpoint('notes'), {
         params: {
           _page: page,
           _limit: limit,
           _perPage: perPage
-        },
-        headers: createAuthHeaders()
+        }
       });
       
-      setNotes(response.data);
+    const notes = response.data;
       const totalNotes = parseInt(response.headers['x-total-count'] || '0', 10);
-      setSize(totalNotes);
-      const totalcountRemainder = totalNotes % limit;
-      const pageCount = totalcountRemainder === 0 ? totalNotes / limit : Math.ceil(totalNotes / limit);
-      setLastPage(pageCount);
-      generatePageNumbers(page, pageCount);
+    
+    console.log(`Page ${page} fetched successfully (${notes.length} notes, total: ${totalNotes})`);
+    
+    return {
+      notes,
+      total: totalNotes,
+      timestamp: Date.now()
+    };
+  };
+
+  // Cache a page
+  const cachePage = (page: number, data: CachedPage) => {
+    console.log(`Caching page ${page}`);
+    setPageCache(prev => {
+      const newCache = new Map(prev);
+      newCache.set(page, data);
+      
+      // Remove oldest entries if cache is too large
+      if (newCache.size > cacheSize) {
+        const entries = Array.from(newCache.entries());
+        entries.sort((a, b) => a[1].timestamp - b[1].timestamp);
+        const oldestPage = entries[0][0];
+        console.log(`Removing oldest cached page: ${oldestPage}`);
+        newCache.delete(oldestPage);
+      }
+      
+      return newCache;
+    });
+  };
+
+  // Pre-fetch pages that are visible in pagination
+  const preFetchVisiblePages = async (visiblePages: number[]) => {
+    if (visiblePages.length === 0) return;
+    
+    console.log(`Pre-fetching visible pages: ${visiblePages.join(', ')}`);
+    setIsBackgroundLoading(true);
+    
+    try {
+      // Double-check that pages are not already cached (in case they were cached while we were waiting)
+      const pagesToFetch = visiblePages.filter(page => !isPageCached(page));
+      
+      if (pagesToFetch.length === 0) {
+        console.log('All visible pages are already cached');
+        setIsBackgroundLoading(false);
+        return;
+      }
+      
+      console.log(`Pages to pre-fetch: ${pagesToFetch.join(', ')}`);
+      
+      // Fetch missing pages in parallel
+      const fetchPromises = pagesToFetch.map(async (page) => {
+        try {
+          // Final check before fetching to prevent race conditions
+          if (!isPageCached(page)) {
+            const data = await fetchPage(page);
+            cachePage(page, data);
+          } else {
+            console.log(`Page ${page} was cached while waiting, skipping fetch`);
+          }
+        } catch (error) {
+          console.error(`Error pre-fetching page ${page}:`, error);
+        }
+      });
+      
+      await Promise.all(fetchPromises);
+      console.log('Pre-fetching completed');
     } catch (error) {
-      console.error('Error fetching notes:', error);
-      showNotification('Failed to fetch notes', 'error');
+      console.error('Error pre-fetching pages:', error);
+    } finally {
+      setIsBackgroundLoading(false);
+    }
+  };
+
+  // Load page from cache or fetch if not cached
+  const loadPage = async (page: number) => {
+    setIsLoading(true);
+    
+    try {
+      // First, determine which pages we need to fetch
+      const visiblePages = getVisiblePages(page, lastPage);
+      const pagesToFetch = visiblePages.filter(pageNum => !isPageCached(pageNum));
+      
+      // If the current page is not cached, fetch it first
+      if (!isPageCached(page)) {
+        const data = await fetchPage(page);
+        cachePage(page, data);
+        
+        // Update state with the fetched data
+        setNotes(data.notes);
+        setSize(data.total);
+        const totalPages = data.total % limit === 0 ? data.total / limit : Math.ceil(data.total / limit);
+        setLastPage(totalPages);
+        generatePageNumbers(page, totalPages);
+        
+        // Recalculate visible pages with the updated lastPage
+        const updatedVisiblePages = getVisiblePages(page, totalPages);
+        const remainingPagesToFetch = updatedVisiblePages.filter(pageNum => !isPageCached(pageNum) && pageNum !== page);
+        
+        // Pre-fetch remaining visible pages in background
+        if (remainingPagesToFetch.length > 0) {
+          preFetchVisiblePages(remainingPagesToFetch);
+        }
+      } else {
+        // Current page is cached, load from cache
+        const cached = getCachedPage(page)!;
+        setNotes(cached.notes);
+        setSize(cached.total);
+        const totalPages = cached.total % limit === 0 ? cached.total / limit : Math.ceil(cached.total / limit);
+        setLastPage(totalPages);
+        generatePageNumbers(page, totalPages);
+        
+        // Pre-fetch missing visible pages in background
+        const updatedVisiblePages = getVisiblePages(page, totalPages);
+        const missingPages = updatedVisiblePages.filter(pageNum => !isPageCached(pageNum));
+        if (missingPages.length > 0) {
+          preFetchVisiblePages(missingPages);
+        }
+      }
+      
+    } catch (error) {
+      console.error('Error loading page:', error);
+      showNotification('Failed to load notes', 'error');
     } finally {
       setIsLoading(false);
     }
+  };
+
+  // Get visible pages in pagination bar
+  const getVisiblePages = (currentPage: number, totalPages: number): number[] => {
+    if (totalPages <= 5) {
+      return Array.from({ length: totalPages }, (_, i) => i + 1);
+    } else if (currentPage < 4) {
+      return [1, 2, 3, 4, 5];
+    } else if (currentPage > totalPages - 3) {
+      return [
+        totalPages - 4,
+        totalPages - 3,
+        totalPages - 2,
+        totalPages - 1,
+        totalPages
+      ];
+    } else {
+      return [
+        currentPage - 2,
+        currentPage - 1,
+        currentPage,
+        currentPage + 1,
+        currentPage + 2
+      ];
+    }
+  };
+
+  // Clear cache when notes are modified
+  const clearCache = () => {
+    setPageCache(new Map());
   };
 
   const createNote = async (note: Omit<Note, 'id'>) => {
@@ -121,7 +300,8 @@ export const NotesProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         headers: createAuthHeaders()
       });
       showNotification('Note created successfully', 'success');
-      await fetchNotes(currentPage, limit, perPage);
+      clearCache(); // Clear cache when notes are modified
+      await loadPage(currentPage);
     } catch (error) {
       console.error('Error creating note:', error);
       showNotification('Failed to create note', 'error');
@@ -138,7 +318,8 @@ export const NotesProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         headers: createAuthHeaders()
       });
       showNotification('Note updated successfully', 'success');
-      await fetchNotes(currentPage, limit, perPage);
+      clearCache(); // Clear cache when notes are modified
+      await loadPage(currentPage);
     } catch (error) {
       console.error('Error updating note:', error);
       showNotification('Failed to update note', 'error');
@@ -155,27 +336,8 @@ export const NotesProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         headers: createAuthHeaders()
       });
       showNotification('Note deleted successfully', 'success');
-      // Fetch notes for the current page
-      const response = await axios.get<Note[]>(getApiEndpoint('notes'), {
-        params: {
-          _page: currentPage,
-          _limit: limit,
-          _perPage: perPage
-        },
-        headers: createAuthHeaders()
-      });
-      const updatedNotes = response.data;
-      const totalNotes = parseInt(response.headers['x-total-count'] || '0', 10);
-      const pageCount = totalNotes % limit === 0 ? totalNotes / limit : Math.ceil(totalNotes / limit);
-      setSize(totalNotes);
-      setLastPage(pageCount);
-      generatePageNumbers(currentPage, pageCount);
-      // If the current page is now empty and not the first page, go to the previous page
-      if (updatedNotes.length === 0 && currentPage > 1) {
-        setCurrentPage(currentPage - 1);
-      } else {
-        setNotes(updatedNotes);
-      }
+      clearCache(); // Clear cache when notes are modified
+      await loadPage(currentPage);
     } catch (error) {
       console.error('Error deleting note:', error);
       showNotification('Failed to delete note', 'error');
@@ -187,9 +349,9 @@ export const NotesProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
   useEffect(() => {
     initializeApiConfig().then(() => {
-      fetchNotes(currentPage, limit, perPage);
+      loadPage(currentPage);
     });
-  }, [currentPage, token]); // Re-fetch when token changes
+  }, [currentPage]);
 
   const getPrevPage = (currentPage: number) =>
     currentPage > 1 ? currentPage - 1 : currentPage;
@@ -230,6 +392,7 @@ export const NotesProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     lastPage,
     pageNumberButtons,
     isLoading,
+    isBackgroundLoading,
     setCurrentPage,
     handlePrevPage,
     handleNextPage,

@@ -1,11 +1,11 @@
 import { Router } from 'express';
 import { noteController } from '../controllers/noteController';
-import { authenticateToken, optionalAuth } from '../middlewares/auth';
+import { authenticateToken } from '../middlewares/auth';
 
 const router = Router();
 
-// Public read routes (with optional auth for user-specific data)
-router.get('/', optionalAuth, noteController.getAllNotes);
+// Public read routes (no authentication required)
+router.get('/', noteController.getAllNotes);
 router.get('/:id', noteController.getNoteById);
 router.get('/by-index/:i', noteController.getNoteByIndex);
 

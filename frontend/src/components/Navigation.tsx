@@ -40,6 +40,7 @@ export const Navigation: React.FC = () => {
                   <button 
                     onClick={handleLogout}
                     className="dropdown-button logout-button"
+                    data-testid="logout"
                   >
                     Logout
                   </button>
@@ -51,14 +52,16 @@ export const Navigation: React.FC = () => {
               <button 
                 onClick={() => window.location.href = '/login'}
                 className="nav-button login-button"
+                data-testid="go_to_login_button"
               >
-                Login
+                Go to Login
               </button>
               <button 
-                onClick={() => window.location.href = '/register'}
+                onClick={() => window.location.href = '/create-user'}
                 className="nav-button register-button"
+                data-testid="go_to_create_user_button"
               >
-                Register
+                Create New User
               </button>
             </div>
           )}

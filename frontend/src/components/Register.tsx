@@ -6,8 +6,7 @@ export const Register: React.FC = () => {
     name: '',
     email: '',
     username: '',
-    password: '',
-    confirmPassword: ''
+    password: ''
   });
   const [errors, setErrors] = useState<Record<string, string>>({});
   const { register, isLoading, error } = useAuth();
@@ -41,10 +40,6 @@ export const Register: React.FC = () => {
       newErrors.password = 'Password must be at least 6 characters long';
     }
 
-    if (formData.password !== formData.confirmPassword) {
-      newErrors.confirmPassword = 'Passwords do not match';
-    }
-
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
   };
@@ -72,20 +67,21 @@ export const Register: React.FC = () => {
   return (
     <div className="auth-container">
       <div className="auth-card">
-        <h2>Register</h2>
+        <h2>Create User</h2>
         {error && <div className="error-message">{error}</div>}
-        <form onSubmit={handleSubmit} className="auth-form">
+        <form onSubmit={handleSubmit} className="auth-form" data-testid="create_user_form">
           <div className="form-group">
-            <label htmlFor="name">Full Name</label>
+            <label htmlFor="name">Name</label>
             <input
               type="text"
               id="name"
               name="name"
+              data-testid="create_user_form_name"
               value={formData.name}
               onChange={handleChange}
               required
               disabled={isLoading}
-              placeholder="Enter your full name"
+              placeholder="Enter your name"
               className={errors.name ? 'error' : ''}
             />
             {errors.name && <span className="field-error">{errors.name}</span>}
@@ -97,6 +93,7 @@ export const Register: React.FC = () => {
               type="email"
               id="email"
               name="email"
+              data-testid="create_user_form_email"
               value={formData.email}
               onChange={handleChange}
               required
@@ -113,6 +110,7 @@ export const Register: React.FC = () => {
               type="text"
               id="username"
               name="username"
+              data-testid="create_user_form_username"
               value={formData.username}
               onChange={handleChange}
               required
@@ -129,6 +127,7 @@ export const Register: React.FC = () => {
               type="password"
               id="password"
               name="password"
+              data-testid="create_user_form_password"
               value={formData.password}
               onChange={handleChange}
               required
@@ -139,24 +138,8 @@ export const Register: React.FC = () => {
             {errors.password && <span className="field-error">{errors.password}</span>}
           </div>
           
-          <div className="form-group">
-            <label htmlFor="confirmPassword">Confirm Password</label>
-            <input
-              type="password"
-              id="confirmPassword"
-              name="confirmPassword"
-              value={formData.confirmPassword}
-              onChange={handleChange}
-              required
-              disabled={isLoading}
-              placeholder="Confirm your password"
-              className={errors.confirmPassword ? 'error' : ''}
-            />
-            {errors.confirmPassword && <span className="field-error">{errors.confirmPassword}</span>}
-          </div>
-          
-          <button type="submit" disabled={isLoading} className="auth-button">
-            {isLoading ? 'Creating account...' : 'Register'}
+          <button type="submit" disabled={isLoading} className="auth-button" data-testid="create_user_form_create_user">
+            {isLoading ? 'Creating account...' : 'Create User'}
           </button>
         </form>
       </div>

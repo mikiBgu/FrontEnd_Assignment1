@@ -5,7 +5,6 @@ export interface PaginationParams {
   page: number;
   limit: number;
   perPage: number;
-  userId?: string;
 }
 
 export interface NoteServiceResponse<T> {
@@ -21,15 +20,12 @@ export class NoteService {
     this.noteModel = noteModel || require('../models/note').default;
   }
 
-  // Get all notes with pagination
-  async getAllNotes({ page, limit, perPage, userId }: PaginationParams): Promise<NoteServiceResponse<INote[]>> {
+  // Get all notes with pagination (public - no user filtering)
+  async getAllNotes({ page, limit, perPage }: PaginationParams): Promise<NoteServiceResponse<INote[]>> {
     const skip = (page - 1) * limit;
+    const total = await this.noteModel.countDocuments({});
     
-    // If userId is provided, only return notes owned by that user
-    const query = userId ? { user: userId } : {};
-    const total = await this.noteModel.countDocuments(query);
-    
-    const notes = await this.noteModel.find(query)
+    const notes = await this.noteModel.find({})
       .skip(skip)
       .limit(limit)
       .sort({ _id: -1 });

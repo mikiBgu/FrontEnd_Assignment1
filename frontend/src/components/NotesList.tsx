@@ -24,9 +24,10 @@ export const NotesList: React.FC = () => {
     }
   };
 
-  // Check if current user owns the note
+  // Check if current user owns the note based on author name/email
   const isNoteOwner = (note: typeof notes[0]) => {
-    return user && note.user === user.id;
+    if (!user || !note.author) return false;
+    return note.author.name === user.name || note.author.email === user.email;
   };
 
   return (
@@ -66,7 +67,12 @@ export const NotesList: React.FC = () => {
               </div>
             )}
           </div>
-          {note.author && <small>By {note.author.name}</small>}<br />
+          {note.author && (
+            <small>
+              By {note.author.name} ({note.author.email})
+            </small>
+          )}
+          <br />
           <p>{note.content}</p>
         </div>
       ))}

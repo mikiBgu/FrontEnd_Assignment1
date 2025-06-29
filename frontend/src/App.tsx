@@ -9,6 +9,8 @@ import { Notification } from './components/Notification';
 import { Login } from './components/Login';
 import { Register } from './components/Register';
 import { ProtectedRoute } from './components/ProtectedRoute';
+import { CacheStatus } from './components/CacheStatus';
+import { BackgroundLoaderWrapper } from './components/BackgroundLoaderWrapper';
 import './style.css';
 
 function App() {
@@ -19,18 +21,16 @@ function App() {
     switch (path) {
       case '/login':
         return <Login />;
-      case '/register':
+      case '/create-user':
         return <Register />;
       case '/':
       default:
         return (
-          <ProtectedRoute>
-            <div className="notes-container">
-              <Notification />
-              <NotesList />
-              <Pagination />
-            </div>
-          </ProtectedRoute>
+          <div className="notes-container">
+            <Notification />
+            <NotesList />
+            <Pagination />
+          </div>
         );
     }
   };
@@ -44,6 +44,8 @@ function App() {
             <main className="main-content">
               {renderContent()}
             </main>
+            <CacheStatus />
+            <BackgroundLoaderWrapper />
           </div>
         </NotesProvider>
       </NotificationProvider>

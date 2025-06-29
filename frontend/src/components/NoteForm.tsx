@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { useNotes } from '../contexts/NotesContext';
+import { useAuth } from '../contexts/AuthContext';
 
 interface NoteFormProps {
   note?: {
@@ -13,9 +14,10 @@ interface NoteFormProps {
 
 export const NoteForm: React.FC<NoteFormProps> = ({ note, onClose }) => {
   const { createNote, updateNote } = useNotes();
+  const { user } = useAuth();
   const [title, setTitle] = useState(note?.title || '');
-  const [authorName, setAuthorName] = useState(note?.author?.name || '');
-  const [authorEmail, setAuthorEmail] = useState(note?.author?.email || '');
+  const [authorName, setAuthorName] = useState(note?.author?.name || user?.name || '');
+  const [authorEmail, setAuthorEmail] = useState(note?.author?.email || user?.email || '');
   const [content, setContent] = useState(note?.content || '');
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -63,6 +65,8 @@ export const NoteForm: React.FC<NoteFormProps> = ({ note, onClose }) => {
               data-testid={note ? `author_name-${note.id}` : 'author_name_new_note'}
               value={authorName}
               onChange={(e) => setAuthorName(e.target.value)}
+              readOnly={!!note}
+              className={note ? 'readonly' : ''}
             />
           </div>
 
@@ -74,6 +78,8 @@ export const NoteForm: React.FC<NoteFormProps> = ({ note, onClose }) => {
               data-testid={note ? `author_email-${note.id}` : 'author_email_new_note'}
               value={authorEmail}
               onChange={(e) => setAuthorEmail(e.target.value)}
+              readOnly={!!note}
+              className={note ? 'readonly' : ''}
             />
           </div>
 
