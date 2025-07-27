@@ -85,8 +85,10 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
         setUser(data.user);
         setToken(data.token);
         localStorage.setItem('token', data.token);
-        // Redirect to home page after successful login
-        window.location.href = '/';
+        // Navigate to home page using history API instead of window.location
+        window.history.pushState({}, '', '/');
+        // Trigger a custom event to notify the app about the route change
+        window.dispatchEvent(new PopStateEvent('popstate'));
       } else {
         setError(data.error || 'Login failed');
       }
@@ -116,8 +118,10 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
         // Don't automatically log in the user after registration
         // Just redirect to home page (user will see login/register buttons)
         setError(null);
-        // Redirect to home page
-        window.location.href = '/';
+        // Navigate to home page using history API instead of window.location
+        window.history.pushState({}, '', '/');
+        // Trigger a custom event to notify the app about the route change
+        window.dispatchEvent(new PopStateEvent('popstate'));
       } else {
         setError(data.error || 'Registration failed');
       }
@@ -132,6 +136,10 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
     setUser(null);
     setToken(null);
     localStorage.removeItem('token');
+    // Navigate to home page using history API instead of window.location
+    window.history.pushState({}, '', '/');
+    // Trigger a custom event to notify the app about the route change
+    window.dispatchEvent(new PopStateEvent('popstate'));
   };
 
   const value: AuthContextType = {

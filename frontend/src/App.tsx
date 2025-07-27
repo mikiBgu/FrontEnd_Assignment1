@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { AuthProvider } from './contexts/AuthContext';
 import { NotesProvider } from './contexts/NotesContext';
 import { NotificationProvider } from './contexts/NotificationContext';
@@ -14,11 +14,24 @@ import { BackgroundLoaderWrapper } from './components/BackgroundLoaderWrapper';
 import './style.css';
 
 function App() {
-  // Simple routing based on window.location.pathname
-  const path = window.location.pathname;
+  const [currentPath, setCurrentPath] = useState(window.location.pathname);
+
+  // Handle route changes
+  useEffect(() => {
+    const handleRouteChange = () => {
+      setCurrentPath(window.location.pathname);
+    };
+
+    // Listen for popstate events (back/forward buttons and programmatic navigation)
+    window.addEventListener('popstate', handleRouteChange);
+
+    return () => {
+      window.removeEventListener('popstate', handleRouteChange);
+    };
+  }, []);
 
   const renderContent = () => {
-    switch (path) {
+    switch (currentPath) {
       case '/login':
         return <Login />;
       case '/create-user':

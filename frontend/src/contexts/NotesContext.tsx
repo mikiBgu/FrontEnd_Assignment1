@@ -296,12 +296,24 @@ export const NotesProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const createNote = async (note: Omit<Note, 'id'>) => {
     try {
       setIsLoading(true);
-      await axios.post<Note>(getApiEndpoint('notes'), note, {
+      const response = await axios.post<Note>(getApiEndpoint('notes'), note, {
         headers: createAuthHeaders()
       });
       showNotification('Note created successfully', 'success');
-      clearCache(); // Clear cache when notes are modified
-      await loadPage(currentPage);
+      
+      // Clear cache completely
+      clearCache();
+      
+      // Always go to first page and force a fresh load from server
+      setCurrentPage(1);
+      // Force a fresh fetch from server by bypassing cache
+      const freshData = await fetchPage(1);
+      cachePage(1, freshData);
+      setNotes(freshData.notes);
+      setSize(freshData.total);
+      const totalPages = freshData.total % limit === 0 ? freshData.total / limit : Math.ceil(freshData.total / limit);
+      setLastPage(totalPages);
+      generatePageNumbers(1, totalPages);
     } catch (error) {
       console.error('Error creating note:', error);
       showNotification('Failed to create note', 'error');
@@ -314,12 +326,20 @@ export const NotesProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const updateNote = async (id: string, note: Partial<Note>) => {
     try {
       setIsLoading(true);
-      await axios.put<Note>(getApiEndpoint(`notes/${id}`), note, {
+      const response = await axios.put<Note>(getApiEndpoint(`notes/${id}`), note, {
         headers: createAuthHeaders()
       });
       showNotification('Note updated successfully', 'success');
-      clearCache(); // Clear cache when notes are modified
-      await loadPage(currentPage);
+      
+      // Clear cache and force fresh fetch from server
+      clearCache();
+      const freshData = await fetchPage(currentPage);
+      cachePage(currentPage, freshData);
+      setNotes(freshData.notes);
+      setSize(freshData.total);
+      const totalPages = freshData.total % limit === 0 ? freshData.total / limit : Math.ceil(freshData.total / limit);
+      setLastPage(totalPages);
+      generatePageNumbers(currentPage, totalPages);
     } catch (error) {
       console.error('Error updating note:', error);
       showNotification('Failed to update note', 'error');
@@ -336,8 +356,16 @@ export const NotesProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         headers: createAuthHeaders()
       });
       showNotification('Note deleted successfully', 'success');
-      clearCache(); // Clear cache when notes are modified
-      await loadPage(currentPage);
+      
+      // Clear cache and force fresh fetch from server
+      clearCache();
+      const freshData = await fetchPage(currentPage);
+      cachePage(currentPage, freshData);
+      setNotes(freshData.notes);
+      setSize(freshData.total);
+      const totalPages = freshData.total % limit === 0 ? freshData.total / limit : Math.ceil(freshData.total / limit);
+      setLastPage(totalPages);
+      generatePageNumbers(currentPage, totalPages);
     } catch (error) {
       console.error('Error deleting note:', error);
       showNotification('Failed to delete note', 'error');

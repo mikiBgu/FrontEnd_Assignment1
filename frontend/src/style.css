@@ -452,9 +452,22 @@ button:disabled {
   background-color: #535bf2;
 }
 
+.nav-button.logout-button {
+  background-color: #f44336;
+  color: white;
+  border-color: #f44336;
+}
+
+.nav-button.logout-button:hover {
+  background-color: #d32f2f;
+  border-color: #d32f2f;
+}
+
 /* User Section */
 .user-section {
-  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
 }
 
 .user-info {
@@ -465,12 +478,7 @@ button:disabled {
   background-color: #242424;
   border: 1px solid #333;
   border-radius: 4px;
-  cursor: pointer;
   transition: all 0.3s ease;
-}
-
-.user-info:hover {
-  background-color: #333;
 }
 
 .user-name {

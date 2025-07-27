@@ -10,6 +10,11 @@ export const Navigation: React.FC = () => {
     setShowAuthOptions(false);
   };
 
+  const navigateTo = (path: string) => {
+    window.history.pushState({}, '', path);
+    window.dispatchEvent(new PopStateEvent('popstate'));
+  };
+
   return (
     <nav className="navigation">
       <div className="nav-container">
@@ -20,44 +25,28 @@ export const Navigation: React.FC = () => {
         <div className="nav-actions">
           {user ? (
             <div className="user-section">
-              <div 
-                className="user-info"
-                onClick={() => setShowAuthOptions(!showAuthOptions)}
-              >
+              <div className="user-info">
                 <span className="user-name">Welcome, {user.name}</span>
-                <span className="dropdown-arrow">▼</span>
               </div>
-              
-              {showAuthOptions && (
-                <div className="auth-dropdown">
-                  <div className="dropdown-item">
-                    <strong>Username:</strong> {user.username}
-                  </div>
-                  <div className="dropdown-item">
-                    <strong>Email:</strong> {user.email}
-                  </div>
-                  <div className="dropdown-divider"></div>
-                  <button 
-                    onClick={handleLogout}
-                    className="dropdown-button logout-button"
-                    data-testid="logout"
-                  >
-                    Logout
-                  </button>
-                </div>
-              )}
+              <button 
+                onClick={handleLogout}
+                className="nav-button logout-button"
+                data-testid="logout"
+              >
+                Logout
+              </button>
             </div>
           ) : (
             <div className="auth-buttons">
               <button 
-                onClick={() => window.location.href = '/login'}
+                onClick={() => navigateTo('/login')}
                 className="nav-button login-button"
                 data-testid="go_to_login_button"
               >
                 Go to Login
               </button>
               <button 
-                onClick={() => window.location.href = '/create-user'}
+                onClick={() => navigateTo('/create-user')}
                 className="nav-button register-button"
                 data-testid="go_to_create_user_button"
               >

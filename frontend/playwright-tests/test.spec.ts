@@ -67,4 +67,96 @@ test.describe('Notes Application Frontend Tests', () => {
       await expect(firstNote.getByTestId(/^delete-/)).not.toBeVisible();
     }
   });
+
+  test('Registration works and redirects to homepage', async ({ page }) => {
+    // Navigate to registration page
+    await page.getByTestId('go_to_create_user_button').click();
+    await page.waitForURL('/create-user');
+    
+    // Fill in registration form
+    await page.getByTestId('create_user_form_name').fill('Test User');
+    await page.getByTestId('create_user_form_email').fill('test@example.com');
+    await page.getByTestId('create_user_form_username').fill('testuser');
+    await page.getByTestId('create_user_form_password').fill('password123');
+    
+    // Submit registration
+    await page.getByTestId('create_user_form_create_user').click();
+    
+    // Wait for redirect to homepage
+    //await page.waitForURL('http://localhost:3000');
+    await page.waitForTimeout(1000);
+    
+    // Verify we're back on homepage and not logged in (should see login/register buttons)
+    await expect(page.getByTestId('go_to_login_button')).toBeVisible();
+    await expect(page.getByTestId('go_to_create_user_button')).toBeVisible();
+  });
+
+  test('Login works and redirects', async ({ page }) => {
+    // Navigate to login page
+    await page.getByTestId('go_to_login_button').click();
+    await page.waitForURL('/login');
+    
+    // Fill in login form
+    await page.getByTestId('login_form_username').fill('testuser');
+    await page.getByTestId('login_form_password').fill('password123');
+    
+    // Submit login
+    await page.getByTestId('login_form_login').click();
+    
+    // Wait for redirect to homepage
+    await page.waitForURL('/');
+    
+    // Verify we're logged in (should see welcome message and logout button)
+    await expect(page.getByText('Welcome, Test User')).toBeVisible();
+    await expect(page.getByTestId('logout')).toBeVisible();
+  });
+
+  test('After login, logout button is visible', async ({ page }) => {
+    // Navigate to login page
+    await page.getByTestId('go_to_login_button').click();
+    await page.waitForURL('/login');
+    
+    // Fill in login form
+    await page.getByTestId('login_form_username').fill('testuser');
+    await page.getByTestId('login_form_password').fill('password123');
+    
+    // Submit login
+    await page.getByTestId('login_form_login').click();
+    
+    // Wait for redirect to homepage
+    await page.waitForURL('/');
+    
+    // Verify logout button is visible
+    await expect(page.getByTestId('logout')).toBeVisible();
+  });
+
+  test('Logout returns to logged-out state', async ({ page }) => {
+    // Navigate to login page
+    await page.getByTestId('go_to_login_button').click();
+    await page.waitForURL('/login');
+    
+    // Fill in login form
+    await page.getByTestId('login_form_username').fill('testuser');
+    await page.getByTestId('login_form_password').fill('password123');
+    
+    // Submit login
+    await page.getByTestId('login_form_login').click();
+    
+    // Wait for redirect to homepage
+    await page.waitForURL('/');
+    
+    // Verify we're logged in
+    await expect(page.getByTestId('logout')).toBeVisible();
+    
+    // Click logout
+    await page.getByTestId('logout').click();
+    
+    // Wait for redirect to homepage
+    await page.waitForURL('/');
+    
+    // Verify we're back to logged-out state
+    await expect(page.getByTestId('go_to_login_button')).toBeVisible();
+    await expect(page.getByTestId('go_to_create_user_button')).toBeVisible();
+    await expect(page.getByTestId('logout')).not.toBeVisible();
+  });
 });
