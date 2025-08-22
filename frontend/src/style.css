@@ -63,8 +63,28 @@ h1 {
 }
 
 .notes-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
   margin: 0;
   text-align: right;
+}
+
+.notes-actions button {
+  padding: 0.75rem 1.5rem;
+  background-color: #646cff;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: background-color 0.2s;
+  white-space: nowrap;
+}
+
+.notes-actions button:hover {
+  background-color: #535bf2;
 }
 
 .note {
@@ -98,6 +118,212 @@ h1 {
   margin: 0.8rem 0 0 0;
   line-height: 1.5;
   font-size: 0.95rem;
+}
+
+/* HTML Controls and Sanitizer Styles */
+.sanitizer-controls {
+  background-color: #1a1a1a;
+  border-radius: 8px;
+  padding: 1rem;
+  margin-bottom: 1rem;
+  text-align: left;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+  border: 2px solid #333;
+}
+
+.sanitizer-controls-inline {
+  display: flex;
+  align-items: center;
+  margin-right: 1rem;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  color: #ccc;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.checkbox-label input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+
+.warning-message {
+  background-color: #ff6b6b;
+  color: white;
+  padding: 0.5rem;
+  border-radius: 4px;
+  margin: 0.5rem 0;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.global-warning {
+  max-width: 600px;
+  margin: 0.5rem auto;
+  text-align: center;
+}
+
+.dangerous-content-indicator {
+  background-color: #ff6b6b;
+  color: white;
+  padding: 0.5rem;
+  border-radius: 4px;
+  margin: 0.5rem 0;
+  font-size: 0.85rem;
+  font-weight: 500;
+  text-align: center;
+}
+
+.html-input-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.preview-button {
+  background-color: #4a90e2;
+  color: white;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: background-color 0.2s;
+}
+
+.preview-button:hover {
+  background-color: #357abd;
+}
+
+.html-preview {
+  background-color: #2a2a2a;
+  border: 1px solid #444;
+  border-radius: 4px;
+  padding: 1rem;
+  margin-top: 0.5rem;
+}
+
+.html-preview h4 {
+  margin: 0 0 0.5rem 0;
+  color: #ccc;
+  font-size: 0.9rem;
+}
+
+.preview-content {
+  background-color: #1a1a1a;
+  border: 1px solid #333;
+  border-radius: 4px;
+  padding: 0.5rem;
+  min-height: 2rem;
+}
+
+.note-content {
+  margin: 0.8rem 0 0 0;
+  line-height: 1.5;
+  font-size: 0.95rem;
+}
+
+.note-content b,
+.note-content strong {
+  font-weight: bold;
+  color: #fff;
+}
+
+.note-content i,
+.note-content em {
+  font-style: italic;
+  color: #ccc;
+}
+
+.note-content u {
+  text-decoration: underline;
+  color: #ccc;
+}
+
+.note-content code {
+  background-color: #333;
+  padding: 0.2rem 0.4rem;
+  border-radius: 3px;
+  font-family: 'Courier New', monospace;
+  color: #00ff00;
+}
+
+.note-content pre {
+  background-color: #333;
+  padding: 1rem;
+  border-radius: 4px;
+  overflow-x: auto;
+  font-family: 'Courier New', monospace;
+  color: #00ff00;
+}
+
+.note-content blockquote {
+  border-left: 4px solid #646cff;
+  margin: 0.5rem 0;
+  padding-left: 1rem;
+  color: #ccc;
+  font-style: italic;
+}
+
+.note-content ul,
+.note-content ol {
+  margin: 0.5rem 0;
+  padding-left: 1.5rem;
+}
+
+.note-content li {
+  margin: 0.2rem 0;
+}
+
+.note-content img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 4px;
+  margin: 0.5rem 0;
+}
+
+.note-content a {
+  color: #646cff;
+  text-decoration: underline;
+}
+
+.note-content a:hover {
+  color: #535bf2;
+}
+
+.note-content table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 0.5rem 0;
+}
+
+.note-content th,
+.note-content td {
+  border: 1px solid #444;
+  padding: 0.5rem;
+  text-align: left;
+}
+
+.note-content th {
+  background-color: #333;
+  color: #fff;
+  font-weight: bold;
+}
+
+.note-content td {
+  background-color: #2a2a2a;
+  color: #ccc;
 }
 
 .notes-count {
@@ -180,30 +406,37 @@ button:disabled {
   }
 }
 
+/* Note Form Dialog Styles */
 .note-form-overlay {
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
   bottom: 0;
-  background-color: rgba(0, 0, 0, 0.5);
+  background-color: rgba(0, 0, 0, 0.7);
   display: flex;
   justify-content: center;
   align-items: center;
   z-index: 1000;
+  padding: 1rem;
 }
 
 .note-form {
   background-color: #1a1a1a;
-  padding: 2rem;
   border-radius: 8px;
-  width: 90%;
+  padding: 1.5rem;
   max-width: 500px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+  border: 1px solid #333;
 }
 
 .note-form h2 {
-  margin-top: 0;
-  margin-bottom: 1.5rem;
+  margin: 0 0 1.5rem 0;
+  color: #646cff;
+  text-align: center;
 }
 
 .form-group {
@@ -213,39 +446,33 @@ button:disabled {
 .form-group label {
   display: block;
   margin-bottom: 0.5rem;
+  color: #ccc;
+  font-weight: 500;
 }
 
 .form-group input,
 .form-group textarea {
   width: 100%;
-  padding: 0.5rem;
-  border: 1px solid #333;
+  padding: 0.75rem;
+  border: 1px solid #444;
   border-radius: 4px;
-  background-color: #242424;
-  color: white;
+  background-color: #2a2a2a;
+  color: #fff;
+  font-size: 0.9rem;
+  box-sizing: border-box;
 }
 
 .form-group input:focus,
 .form-group textarea:focus {
   outline: none;
   border-color: #646cff;
+  box-shadow: 0 0 0 2px rgba(100, 108, 255, 0.2);
 }
 
-.form-group input.readonly,
-.form-group textarea.readonly {
+.form-group input.readonly {
   background-color: #333;
-  color: #999;
+  color: #888;
   cursor: not-allowed;
-}
-
-.form-group input.readonly:focus,
-.form-group textarea.readonly:focus {
-  border-color: #666;
-}
-
-.form-group textarea {
-  min-height: 100px;
-  resize: vertical;
 }
 
 .form-actions {
@@ -253,6 +480,34 @@ button:disabled {
   gap: 1rem;
   justify-content: flex-end;
   margin-top: 1.5rem;
+}
+
+.form-actions button {
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: background-color 0.2s;
+}
+
+.form-actions button[type="submit"] {
+  background-color: #646cff;
+  color: white;
+}
+
+.form-actions button[type="submit"]:hover {
+  background-color: #535bf2;
+}
+
+.form-actions button[type="button"] {
+  background-color: #666;
+  color: white;
+}
+
+.form-actions button[type="button"]:hover {
+  background-color: #555;
 }
 
 .note-header {

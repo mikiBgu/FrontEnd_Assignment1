@@ -215,8 +215,8 @@ export const NotesProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     
     try {
       // First, determine which pages we need to fetch
-      const visiblePages = getVisiblePages(page, lastPage);
-      const pagesToFetch = visiblePages.filter(pageNum => !isPageCached(pageNum));
+      //const visiblePages = getVisiblePages(page, lastPage);
+      //const pagesToFetch = visiblePages.filter(pageNum => !isPageCached(pageNum));
       
       // If the current page is not cached, fetch it first
       if (!isPageCached(page)) {
@@ -296,7 +296,7 @@ export const NotesProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const createNote = async (note: Omit<Note, 'id'>) => {
     try {
       setIsLoading(true);
-      const response = await axios.post<Note>(getApiEndpoint('notes'), note, {
+      await axios.post<Note>(getApiEndpoint('notes'), note, {
         headers: createAuthHeaders()
       });
       showNotification('Note created successfully', 'success');
@@ -326,7 +326,7 @@ export const NotesProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const updateNote = async (id: string, note: Partial<Note>) => {
     try {
       setIsLoading(true);
-      const response = await axios.put<Note>(getApiEndpoint(`notes/${id}`), note, {
+      await axios.put<Note>(getApiEndpoint(`notes/${id}`), note, {
         headers: createAuthHeaders()
       });
       showNotification('Note updated successfully', 'success');

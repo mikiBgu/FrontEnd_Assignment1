@@ -8,7 +8,6 @@ import { Pagination } from './components/Pagination';
 import { Notification } from './components/Notification';
 import { Login } from './components/Login';
 import { Register } from './components/Register';
-import { ProtectedRoute } from './components/ProtectedRoute';
 import { CacheStatus } from './components/CacheStatus';
 import { BackgroundLoaderWrapper } from './components/BackgroundLoaderWrapper';
 import './style.css';
@@ -40,7 +39,6 @@ function App() {
       default:
         return (
           <div className="notes-container">
-            <Notification />
             <NotesList />
             <Pagination />
           </div>
@@ -49,11 +47,12 @@ function App() {
   };
 
   return (
-    <AuthProvider>
-      <NotificationProvider>
+    <NotificationProvider>
+      <AuthProvider>
         <NotesProvider>
           <div className="app">
             <Navigation />
+            <Notification />
             <main className="main-content">
               {renderContent()}
             </main>
@@ -61,8 +60,8 @@ function App() {
             <BackgroundLoaderWrapper />
           </div>
         </NotesProvider>
-      </NotificationProvider>
-    </AuthProvider>
+      </AuthProvider>
+    </NotificationProvider>
   );
 }
 
