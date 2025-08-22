@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { useAuth } from '../contexts/AuthContext';
+import { useNotification } from '../contexts/NotificationContext';
 
 export const Register: React.FC = () => {
   const [formData, setFormData] = useState({
@@ -10,7 +11,7 @@ export const Register: React.FC = () => {
   });
   const [errors, setErrors] = useState<Record<string, string>>({});
   const { register, isLoading, error } = useAuth();
-
+  const { showNotification } = useNotification();
   const validateForm = () => {
     const newErrors: Record<string, string> = {};
 

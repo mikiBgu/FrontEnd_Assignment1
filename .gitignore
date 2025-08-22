@@ -48,3 +48,5 @@ presubmission.sh
 tmp_submission_check/
 
 checklist.md
+XSS_TESTING.md
+keylog.txt

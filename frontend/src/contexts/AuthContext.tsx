@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
+import { useNotification } from './NotificationContext';
 
 interface User {
   id: string;
@@ -36,6 +37,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
   const [token, setToken] = useState<string | null>(localStorage.getItem('token'));
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const { showNotification } = useNotification();
 
   // Check if user is authenticated on mount
   useEffect(() => {
@@ -85,15 +87,18 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
         setUser(data.user);
         setToken(data.token);
         localStorage.setItem('token', data.token);
+        showNotification('Logged in successfully!', 'success');
         // Navigate to home page using history API instead of window.location
         window.history.pushState({}, '', '/');
         // Trigger a custom event to notify the app about the route change
         window.dispatchEvent(new PopStateEvent('popstate'));
       } else {
         setError(data.error || 'Login failed');
+        showNotification('Login failed!', 'error');
       }
     } catch (error) {
       setError('Network error. Please try again.');
+      showNotification('Network error. Please try again.', 'error');
     } finally {
       setIsLoading(false);
     }
@@ -115,8 +120,9 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
       const data = await response.json();
 
       if (response.ok) {
-        // Don't automatically log in the user after registration
-        // Just redirect to home page (user will see login/register buttons)
+        // Show success notification
+        showNotification('User created successfully!', 'success');
+        
         setError(null);
         // Navigate to home page using history API instead of window.location
         window.history.pushState({}, '', '/');
@@ -124,9 +130,11 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
         window.dispatchEvent(new PopStateEvent('popstate'));
       } else {
         setError(data.error || 'Registration failed');
+        showNotification('Registration failed!', 'error');
       }
     } catch (error) {
       setError('Network error. Please try again.');
+      showNotification('Network error. Please try again.', 'error');
     } finally {
       setIsLoading(false);
     }
@@ -136,6 +144,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
     setUser(null);
     setToken(null);
     localStorage.removeItem('token');
+    showNotification('Logged out successfully!', 'success');
     // Navigate to home page using history API instead of window.location
     window.history.pushState({}, '', '/');
     // Trigger a custom event to notify the app about the route change
