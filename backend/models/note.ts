@@ -36,7 +36,7 @@ noteSchema.methods.isOwnedBy = function(userId: string): boolean {
 };
 
 noteSchema.set('toJSON', {
-  transform: (document, returnedObject) => {
+  transform: (document: any, returnedObject: any) => {
     returnedObject.id = returnedObject._id.toString();
     delete returnedObject._id;
     delete returnedObject.__v;
