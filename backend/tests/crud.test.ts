@@ -58,7 +58,7 @@ describe('Note CRUD Operations', () => {
       }
     };
 
-    const note = await noteService.createNote(noteData);
+    const note = await noteService.createNote(noteData, 'Test Author');
 
     expect(note).toBeDefined();
     expect(note.title).toBe(noteData.title);
@@ -80,7 +80,7 @@ describe('Note CRUD Operations', () => {
       }
     }));
 
-    await Promise.all(notes.map(note => noteService.createNote(note)));
+    await Promise.all(notes.map(note => noteService.createNote(note, 'Test Author')));
 
     const result = await noteService.getAllNotes({ page: 1, limit: 10, perPage: 10 });
 
@@ -91,14 +91,14 @@ describe('Note CRUD Operations', () => {
 
   // Test Update operation
   test('should update a note', async () => {
-    const note = await noteService.createNote({
+      const note = await noteService.createNote({
       title: 'Original Title',
       content: 'Original Content',
       author: {
         name: 'Original Author',
         email: 'original@example.com'
       }
-    });
+    }, 'Test Author');
 
     const updatedData = {
       title: 'Updated Title',
@@ -109,7 +109,7 @@ describe('Note CRUD Operations', () => {
       }
     };
 
-    const updatedNote = await noteService.updateNote(note.id.toString(), updatedData);
+    const updatedNote = await noteService.updateNote(note.id.toString(), updatedData, 'Test Author');
 
     expect(updatedNote).toBeDefined();
     expect(updatedNote?.title).toBe(updatedData.title);
@@ -128,9 +128,9 @@ describe('Note CRUD Operations', () => {
         name: 'Test Author',
         email: 'test@example.com'
       }
-    });
+    }, 'Test Author');
 
-    await noteService.deleteNote(note.id.toString());
+    await noteService.deleteNote(note.id.toString(), 'Test Author');
 
     // Verify note is deleted
     const result = await noteService.getAllNotes({ page: 1, limit: 10, perPage: 10 });
@@ -153,7 +153,7 @@ describe('Note CRUD Operations', () => {
       }
     }));
 
-    await Promise.all(notes.map(note => noteService.createNote(note)));
+    await Promise.all(notes.map(note => noteService.createNote(note, 'Test Author')));
 
     const note = await noteService.getNoteByIndex(1);
     expect(note).toBeDefined();
@@ -171,14 +171,14 @@ describe('Note CRUD Operations', () => {
       }
     }));
 
-    await Promise.all(notes.map(note => noteService.createNote(note)));
+    await Promise.all(notes.map(note => noteService.createNote(note, 'Test Author')));
 
     const updatedData = {
       title: 'Updated Title',
       content: 'Updated Content'
     };
 
-    const updatedNote = await noteService.updateNoteByIndex(1, updatedData);
+    const updatedNote = await noteService.updateNoteByIndex(1, updatedData, 'Test Author');
     expect(updatedNote).toBeDefined();
     expect(updatedNote?.title).toBe(updatedData.title);
     expect(updatedNote?.content).toBe(updatedData.content);
@@ -195,9 +195,9 @@ describe('Note CRUD Operations', () => {
       }
     }));
 
-    await Promise.all(notes.map(note => noteService.createNote(note)));
+      await Promise.all(notes.map(note => noteService.createNote(note, 'Test Author')));
 
-    const deletedNote = await noteService.deleteNoteByIndex(1);
+    const deletedNote = await noteService.deleteNoteByIndex(1, 'Test Author');
     expect(deletedNote).toBeDefined();
 
     const result = await noteService.getAllNotes({ page: 1, limit: 10, perPage: 10 });
